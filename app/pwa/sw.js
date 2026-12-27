@@ -9,7 +9,7 @@
  * VERSION is stamped by build.mjs from the page's contents, so a new build
  * gets a new cache and the old one is cleared out.
  */
-const VERSION = '15294b8f61f2';
+const VERSION = '__BUILD_VERSION__';
 const CACHE = 'vellum-' + VERSION;
 const SHELL = ['./', './index.html', './manifest.webmanifest',
                './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
@@ -29,6 +29,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if(req.method !== 'GET') return;
+  // only this page is ours: a folder beneath it (a trial build in next/, the sources in app/) answers for itself
+  const url = new URL(req.url), home = new URL('./', self.location).pathname;
+  if(url.origin === self.location.origin && !(url.pathname === home || SHELL.includes('./' + url.pathname.slice(home.length)))) return;
 
   // the page itself: network first, so updates arrive; cache when offline
   if(req.mode === 'navigate'){

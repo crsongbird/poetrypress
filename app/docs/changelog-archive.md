@@ -2,6 +2,27 @@
 
 The releases before the newest twenty (CHANGELOG.md), newest first.
 
+## Pleiades–Asterope (2026-10-25)
+
+- The magic world has creatures of its own. Slimes are low, see-through mounds of jelly with a darker heart inside and
+  two small eyes. They hop every second or two, sitting or on their way, gathering themselves flat before each leap,
+  stretching in the air and squashing as they land, with a jelly's wobble after. Each takes its region's element for
+  its colour and glows faintly by night. One to four of them wander the meadows and the edges of the woods.
+- Striders are tall runners of the magic world's open country, built the way emus are built. They stand about two
+  metres tall, with shaggy plumes, a long bare neck, a fan of plumes on the crown, little wings and long bare legs
+  that never quite straighten. Their plumage takes their region's element. Two to five graze together, put their heads
+  down to feed, sit to rest, and bolt with their necks stretched forward.
+
+### Under the hood
+- `WK_KINDS` has `slimes` and `striders`; `wkAt` gives a slime its own bounce and its squash and stretch (`sq`);
+  `wkSlime` and `wkStrider` paint them.
+- Reviewed the tests the Ringworld leans on (test/wildlife.test.mjs, test/regions.test.mjs, test/land.test.mjs,
+  test/ringworldView.test.mjs and test/chains.test.mjs). The Ringworld's checks moved out of chains.test into the suites
+  of their concern: the choice of worlds to regions.test, the lens, the sun and Saturn to ringworldView.test. The
+  wildlife suite's speed limits now cover the new creatures, and its stand-in canvas draws curves.
+- docs/prior-art/ringworld-magic-creatures.md is the research (slimes in games and fiction, squash and stretch, how
+  ostriches and emus run, and how a strider keeps its distance from a chocobo).
+
 ## Pleiades–Pleione (2026-10-25)
 
 - The Ringworld's floor is parted into regions, each about five kilometres along and two across, with borders that

@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Without this, Android Chrome assumes a ~980px desktop layout and scales the
+     whole page down to fit the screen -- which is why every control rendered at
+     roughly a third of its intended size. viewport-fit=cover is what makes
+     env(safe-area-inset-*) resolve to real numbers. User zoom is deliberately
+     left enabled. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#131116">
+<!-- already dark: dark-mode add-ons (Dark Reader and its kin) leave it alone;
+     the colour scheme follows the theme (theme.js), light only for Vellum -->
+<meta name="darkreader-lock">
+<meta name="color-scheme" content="dark">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PoetryPress">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDI2IDI2IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTIgMS45IDIxLjkgMTIgMTIgMjIuMSAyLjEgMTJaIiBzdHJva2U9IiM2RkE4RkYiIG9wYWNpdHk9IjAuODgiLz48cGF0aCBkPSJNMTIgNy4xIDE2LjkgMTIgMTIgMTYuOSA3LjEgMTJaIiBzdHJva2U9IiM2RkE4RkYiIG9wYWNpdHk9IjAuODgiLz48cGF0aCBkPSJNMTIgNC40VjE5LjYiIHN0cm9rZT0iIzZGQThGRiIgb3BhY2l0eT0iMC44OCIvPjxwYXRoIGQ9Ik0xMS45NSAxLjczIDIxLjQyIDEyLjQ4IDExLjM1IDIyLjEwIDIuNjMgMTEuNDVaIiBzdHJva2U9IiNDOUEwRkYiIG9wYWNpdHk9IjAuODgiLz48cGF0aCBkPSJNMTIuMDcgNy4yNSAxNi4yOSAxMS44NCAxMi4yNyAxNi44NCA3LjQwIDExLjU1WiIgc3Ryb2tlPSIjQzlBMEZGIiBvcGFjaXR5PSIwLjg4Ii8+PHBhdGggZD0iTTExLjY1IDMuODlWMTkuNjEiIHN0cm9rZT0iI0M5QTBGRiIgb3BhY2l0eT0iMC44OCIvPjxwYXRoIGQ9Ik0xMi42NiAyLjA0IDIyLjMzIDExLjgyIDEyLjM4IDIxLjQ4IDEuNzcgMTIuMjdaIiBzdHJva2U9IiM5QjdGRTgiIG9wYWNpdHk9IjAuODgiLz48cGF0aCBkPSJNMTIuMzUgNi45OCAxNi4yNiAxMS42NCAxMS41NSAxNi41NiA3LjU4IDExLjUzWiIgc3Ryb2tlPSIjOUI3RkU4IiBvcGFjaXR5PSIwLjg4Ii8+PHBhdGggZD0iTTEyLjYwIDQuOTlWMTguOTEiIHN0cm9rZT0iIzlCN0ZFOCIgb3BhY2l0eT0iMC44OCIvPjxwYXRoIGQ9Ik0xMS43OCAxLjg5IDIxLjA0IDExLjg2IDEyLjczIDIxLjQwIDIuMjcgMTEuMzJaIiBzdHJva2U9IiNFMDUyNkYiIG9wYWNpdHk9IjAuODgiLz48cGF0aCBkPSJNMTIuMTQgNy44MSAxNi4zNyAxMS4xMSAxMS4yNSAxNi45NyA2LjIzIDExLjI1WiIgc3Ryb2tlPSIjRTA1MjZGIiBvcGFjaXR5PSIwLjg4Ii8+PHBhdGggZD0iTTExLjk5IDUuMTZWMTkuNDYiIHN0cm9rZT0iI0UwNTI2RiIgb3BhY2l0eT0iMC44OCIvPjxjaXJjbGUgY3g9IjEyIiBjeT0iMTIiIHI9IjEuMzUiIGZpbGw9IiNFMDUyNkYiIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==">
+<title>PoetryPress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&family=Alegreya+SC:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Bodoni+Moda:ital,wght@0,400;0,700;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;500;700&family=Caveat:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Merriweather:ital,wght@0,400;0,600;1,400;1,600&family=Roboto:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Oswald:wght@400;500;600&family=Unica+One:wght@400&family=Shadows+Into+Light:wght@400&family=JetBrains+Mono:ital,wght@0,400;0,600;1,400;1,600&family=Architects+Daughter:wght@400&family=Josefin+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Inter:ital,wght@0,400;0,600;1,400;1,600&family=Work+Sans:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:ital,wght@0,400;0,600;1,400;1,600&family=UnifrakturMaguntia&family=Pinyon+Script&family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Uncial+Antiqua&family=Poiret+One&family=Zilla+Slab:ital,wght@0,500;0,700;1,500&family=Almendra:ital,wght@0,400;0,700;1,400&family=VT323&family=Rye&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mdbassit/Coloris@v0.24.0/dist/coloris.min.css"/>
+<script src="https://cdn.jsdelivr.net/gh/mdbassit/Coloris@v0.24.0/dist/coloris.min.js"></script>
+<!-- pan and zoom on the desktop preview (timmywil/panzoom, MIT): wheel at the cursor, drag, double-click to fit -->
+<script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@4.6.0/dist/panzoom.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&family=Noto+Sans+Math&family=Noto+Sans+Runic&family=Noto+Music&family=Noto+Sans+Canadian+Aboriginal&family=Noto+Sans+Cherokee&display=swap" rel="stylesheet">
+<!-- the second set of page fonts (pixel and arcade among them) -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400..700&family=Share+Tech+Mono&family=Orbitron:wght@400..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&family=Space+Grotesk:wght@300..700&family=DM+Serif+Display:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Spectral:ital,wght@0,400;0,700;1,400;1,700&family=Marcellus&family=Great+Vibes&family=Permanent+Marker&family=Tangerine:wght@400;700&family=Stardos+Stencil:wght@400;700&family=Monoton&family=Abril+Fatface&family=Comfortaa:wght@300..700&family=Bungee&family=Pirata+One&family=Raleway:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Amatic+SC:wght@400;700&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="poetrypress.css">
+
+</head>
+<body>
+
+<div class="app">
+
+  <div class="app-header">
+    <span class="app-header-spacer header-moon" id="headerMoon"></span>
+    <strong class="app-header-title">PoetryPress <svg class="vellum-sigil" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.9 21.9 12 12 22.1 2.1 12Z" stroke="#6FA8FF" opacity="0.88"/><path d="M12 7.1 16.9 12 12 16.9 7.1 12Z" stroke="#6FA8FF" opacity="0.88"/><path d="M12 4.4V19.6" stroke="#6FA8FF" opacity="0.88"/><path d="M11.95 1.73 21.42 12.48 11.35 22.10 2.63 11.45Z" stroke="#C9A0FF" opacity="0.88"/><path d="M12.07 7.25 16.29 11.84 12.27 16.84 7.40 11.55Z" stroke="#C9A0FF" opacity="0.88"/><path d="M11.65 3.89V19.61" stroke="#C9A0FF" opacity="0.88"/><path d="M12.66 2.04 22.33 11.82 12.38 21.48 1.77 12.27Z" stroke="#9B7FE8" opacity="0.88"/><path d="M12.35 6.98 16.26 11.64 11.55 16.56 7.58 11.53Z" stroke="#9B7FE8" opacity="0.88"/><path d="M12.60 4.99V18.91" stroke="#9B7FE8" opacity="0.88"/><path d="M11.78 1.89 21.04 11.86 12.73 21.40 2.27 11.32Z" stroke="#E0526F" opacity="0.88"/><path d="M12.14 7.81 16.37 11.11 11.25 16.97 6.23 11.25Z" stroke="#E0526F" opacity="0.88"/><path d="M11.99 5.16V19.46" stroke="#E0526F" opacity="0.88"/><circle cx="12" cy="12" r="1.35" fill="#E0526F" stroke="none"/></svg></strong>
+    <div class="app-header-tools">
+      <button class="athanor-top" id="athanorTopBtn" data-sound="athanorOpen" type="button" title="Open the Athanor, a node editor for building surface textures from parts"><span class="at-glyph" aria-hidden="true">🜉</span><span class="at-label">The Athanor</span></button>
+      <button class="shortcut-btn" id="shortcutBtn" type="button" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+      <a href="https://ko-fi.com/c0222f" target="_blank" rel="noopener" class="support-btn" id="supportBtn" aria-label="Support PoetryPress on Ko-fi" title="PoetryPress is free and always will be. You can support it on Ko-fi."><span class="support-heart" aria-hidden="true">♡</span><span class="support-word">Support</span></a>
+    </div>
+  </div>
+
+  <div class="controls">
+
+    <!-- what this tab holds, in a line (Ruby approved, from the usability review) -->
+    <div class="card" data-tab="write">
+      <!-- THE INSCRIPTION'S EYE (Ruby): the poem off the page and back, its words kept in the editor -->
+      <div class="card-title-row"><p class="card-title" data-str="card.incantation_editor_poetic_magick_l">Inscription Editor (PML)</p>
+        <input type="checkbox" class="eye" id="poemShown" checked title="Show the poem on the page (hidden, its words stay here)" aria-label="Show the poem on the page"></div>
+      <div class="check-row editor-toggle">
+        <input type="checkbox" id="highlightToggle" checked>
+        <label for="highlightToggle" data-str="label.script_highlighting">Script Highlighting</label>
+      </div>
+      <div class="editor-wrap editor-field" id="editorWrap">
+        <div class="editor-gutter" id="poemGutter" aria-hidden="true"></div>
+        <div class="editor-scroll">
+          <pre class="editor-mirror" id="poemMirror" aria-hidden="true"></pre>
+          <textarea id="poemText" class="editor-input" spellcheck="false" wrap="soft">## WTF is [PoetryPress]?
+
+&gt;  [{"well, it's a weird art tool for text"]}
+&gt;  [{"...or something..."]}
+&gt;  [{"but like... how do I use it?"]}
+
+*big breath*
+
+Ok.
+So you write on this thing
+   (first tab: [§Glyph!input **Inscription**])
+
+and the text can be {formatted}
+[in a basic markup language]
+which has simple and complex shortcuts [🌸]
+
+---
+-# for instance:
+&gt; justified right/r
+&gt; &lt;also/left&gt; &lt;justified right/right&gt;
+^ using a different method
+---
+
+## *ANYWAY*/c
+
+you can also SELECT a generative texture
+-# and can [\[§Glyph!creation create your own\]] using a built in tool
+and it lets you typeset {and set formatting}
+and do other
+potentially &lt;interesting/jitter:200/f:12&gt; things
+
+[also everything is sharable]
+
+&gt; I made this because I'm a weird poet
+&gt; and I noticed people don't read text anymore
+&gt; so I wanted my poems to be unique and eye-catching
+
+so... there's a whole generative texture engine &amp;
+*almost* as many art tools as Adobe Photoshop
+in a     &lt;**m o b i l e   f i r s t   U I**/rainbow&gt;
+-#                                      ...everything is still [under construction]
+
+and it just happens to be {**Completely FREE**}.
+
+Have fun!</textarea>
+        </div>
+      </div>
+      <p class="hint editor-hint" id="poemHint" role="status" aria-live="polite" hidden></p>
+
+      <div class="row" style="margin-top:7px;">
+        <div class="field">
+          <label data-str="label.witch_artificer">Credit</label>
+          <input type="text" id="usernameField" value="" placeholder="Your name or @handle" title="Signed on the image, in the corner you choose. Empty: no credit." autocomplete="nickname">
+        </div>
+        <div class="field">
+          <label data-str="label.corner">Corner</label>
+          <select id="usernameCorner">
+            <option value="bottom-left" selected data-str="option.bottom_left">Bottom Left</option>
+            <option value="bottom-right" data-str="option.bottom_right">Bottom Right</option>
+            <option value="top-left" data-str="option.top_left">Top Left</option>
+            <option value="top-right" data-str="option.top_right">Top Right</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <details class="card" data-tab="write" id="formattingGuidePanel">
+      <summary class="card-title" data-str="card.arcane_guidance_pml_syntax">Arcane Guidance (PML Syntax)</summary>
+      <div class="pml-help" style="margin-top:6px; font-size:12px; color:var(--text-dim); line-height:1.6;">
+        <!-- THE GUIDE TEACHES (Ruby: the Athanor's voice, here too): what each mark is, why you'd use it, one thing to try.
+             Every ⤓ Try puts its example in the poem where the cursor is (one step of the poem's undo). -->
+        <p class="pml-intro">PML (Poetic Magick Language) styles a poem with a few marks. Plain text stays plain, and a mark PML doesn’t understand is shown as typed, so nothing here can break a poem. Each section ends with an example: <b>⤓ Try</b> inserts it at the cursor, and ↶ takes it out again.</p>
+
+        <h4>Emphasis</h4>
+        <p>Wrap words to change their weight or line: <code>**bold**</code>, <code>*italic*</code>, <code>_underline_</code>, <code>~~strike~~</code>. They combine and nest: a bold phrase can hold one italic word.</p>
+        <p class="pml-ex" data-try="the **heart** of it, *softly*, ~~never~~ always"><code>the **heart** of it, *softly*, ~~never~~ always</code></p>
+
+        <h4>Accents and gradients</h4>
+        <p>The page has two accent colors, set under Thoughtforms: the Opposition Hue and the Conjunction Hue. Square brackets use the Opposition Hue, braces the Conjunction Hue, and both together blend from one to the other across the words. A slash fades an accent into the ink, from the left (<code>/lg</code>) or the right (<code>/rg</code>). Emoji inside take the color too.</p>
+        <dl>
+          <dt><code>[one]</code> <code>{two}</code></dt><dd>accent one, accent two</dd>
+          <dt><code>{[text]}</code> <code>[{text]}</code></dt><dd>one accent blending into the other, and the reverse</dd>
+          <dt><code>[text/lg]</code> <code>{text/rg}</code></dt><dd>an accent fading into the ink</dd>
+        </dl>
+        <p class="pml-ex" data-try="a [red] word, a {blue} word, and {[both at once]}"><code>a [red] word, a {blue} word, and {[both at once]}</code></p>
+
+        <h4>Kinds of line</h4>
+        <p>A mark at the start of a line changes the whole line.</p>
+        <dl>
+          <dt><code>##</code></dt><dd>a heading: larger, for titles</dd>
+          <dt><code>-#</code></dt><dd>a small aside, for dates and dedications</dd>
+          <dt><code>&gt;</code></dt><dd>a quote: a bar at the left, a slight tilt, a little fainter</dd>
+          <dt><code>#D</code></dt><dd>a drop cap: the first letter large, as in old books</dd>
+          <dt><code>#S</code></dt><dd>small caps: lowercase letters as small capitals</dd>
+        </dl>
+        <p class="pml-ex" data-try="## The Lantern&#10;-# for M., in winter&#10;#D Once there was a light that would not go out."><code>## The Lantern
+-# for M., in winter
+#D Once there was a light that would not go out.</code></p>
+
+        <h4>Alignment</h4>
+        <p>End a line with <code>/l</code>, <code>/c</code> or <code>/r</code> (or <code>/left</code>, <code>/center</code>, <code>/right</code>) to override the page’s alignment for that line. To split a line between alignments, put part of it in a segment (below) with its own.</p>
+        <p class="pml-ex" data-try="this line leans right/r&#10;left words &lt;and right words/r&gt;"><code>this line leans right/r
+left words &lt;and right words/r&gt;</code></p>
+
+        <h4>Rhyme markers</h4>
+        <p>End a line with <code>~A</code>, <code>~B</code>, <code>~C</code> or <code>~D</code> to mark its rhyme. Each shows as a small colored bar beside the line, not as text: A and B in the accent colors, C and D in the accents’ opposite hues. They combine with alignment: <code>text~A/r</code>.</p>
+        <p class="pml-ex" data-try="the night was cold~A&#10;the stars were old~A&#10;and still the light~B&#10;held on till bright~B"><code>the night was cold~A
+the stars were old~A
+and still the light~B
+held on till bright~B</code></p>
+
+        <h4>Segments <code>&lt;…&gt;</code></h4>
+        <p>Angle brackets mark part of a line to style on its own. After the words, add a slash and a directive; chain as many as you like. These also work bare, with a default amount: <code>/scale</code>, <code>/track</code>, <code>/jitter</code>, <code>/basis</code>, <code>/fx1</code>, <code>/fx2</code>, <code>/effect</code>.</p>
+        <dl>
+          <dt><code>/#:ff00ff</code></dt><dd>a color of its own (a hex code)</dd>
+          <dt><code>/color:rose</code></dt><dd>a color by its name: any web color name (<code>midnightblue</code>), the app’s own (rose, oxblood, moss, bone, parchment, graphite, teastain, clay, sage, ink, starlight, ember), or a hex code</dd>
+          <dt><code>/f:4</code></dt><dd>a typeface, by its number in the list at the end</dd>
+          <dt><code>/font:Cinzel</code></dt><dd>a typeface, by its name</dd>
+          <dt><code>/scale:150</code></dt><dd>size, as a percent of the poem’s fitted size</dd>
+          <dt><code>/track:150</code></dt><dd>letter-spacing, as a percent</dd>
+          <dt><code>/basis:50</code></dt><dd>raises the words; a negative number lowers them</dd>
+          <dt><code>/jitter:150</code></dt><dd>shakes each letter a little, like a hand that trembles</dd>
+          <dt><code>/grad:1#f00,2#00f</code></dt><dd>a gradient of its own, up to four stops</dd>
+          <dt><code>/rainbow</code> <code>/trans</code> <code>/lesbian</code></dt><dd>ready-made gradients; add <code>:rev</code> to reverse one</dd>
+          <dt><code>/fx1,#abc,3</code></dt><dd>an outline: its color and thickness</dd>
+          <dt><code>/fx2,#f0f,10,4,4</code></dt><dd>a shadow: its color, blur, and offset across and down</dd>
+          <dt><code>/effect:halo,60,#fff</code></dt><dd>a typeface effect (letterpress, longshadow, doublestrike, chromatic, halo, bevel, erosion, doubleline, wavyline, dottedline or bloom), then its strength, hue, angle, distance and grain, each optional</dd>
+          <dt><code>/fx:outline(#fff,4)+glow(#fd0,40,70)</code></dt><dd>up to three effects, in order, each with its color, two amounts and an angle: outline, shadow, longshadow, glow, letterpress, bevel, chromatic, doublestrike or erosion (<code>/fx:none</code> clears them)</dd>
+          <dt><code>/under:wave,#c33,150</code></dt><dd>an underline sewn in any of the stitches: its color and size</dd>
+          <dt><code>/fx0</code></dt><dd>no effects on this segment, even if the page has some</dd>
+        </dl>
+        <p class="pml-ex" data-try="&lt;grow/scale:160/track:130&gt; and &lt;fall/basis:-40/jitter:200&gt; and &lt;glow/effect:halo,70&gt;"><code>&lt;grow/scale:160/track:130&gt; and &lt;fall/basis:-40/jitter:200&gt; and &lt;glow/effect:halo,70&gt;</code></p>
+
+        <h4>Glass, blends and shaped lines</h4>
+        <p>Words can be made of glass, cut through the surface, pressed into the page, or set on a curve. Each of these works bare too.</p>
+        <dl>
+          <dt><code>/glass</code></dt><dd>frosted glass letters: the page behind them blurred and lit</dd>
+          <dt><code>/glass:clear</code> <code>/glass:rose</code> <code>/glass:80</code></dt><dd>clear glass, which only bends the page; glass tinted any color; and its strength, 0–100 (<code>/glass:rose,30</code>)</dd>
+          <dt><code>/cut</code></dt><dd>the letters as windows through the surface, to the page under it. With no surface on, plain letters.</dd>
+          <dt><code>/blend:multiply</code></dt><dd>how the letters lie on the page: multiply (ink pressed into the paper), screen, overlay, soft-light and the rest of the blends</dd>
+          <dt><code>/op:60</code></dt><dd>opacity, as a percent</dd>
+          <dt><code>/arc:30</code></dt><dd>the words on an arc of this many degrees; a negative arc sags</dd>
+          <dt><code>/wave:25,2</code></dt><dd>the words on a wave: its height, as a percent of the size, and how many waves</dd>
+          <dt><code>/rot:-8</code></dt><dd>the words turned, in degrees, about their middle</dd>
+          <dt><code>/gap:100</code></dt><dd>room after the line, as a percent of its height; a negative gap draws the next line in</dd>
+        </dl>
+        <p class="pml-ex" data-try="&lt;frosted/glass/scale:150&gt; &lt;and pressed/blend:multiply&gt;&#10;&lt;over the hill/arc:40&gt; &lt;and away/wave:30,2&gt;&#10;&lt;a turned word/rot:-6/op:70/gap:60&gt;"><code>&lt;frosted/glass/scale:150&gt; &lt;and pressed/blend:multiply&gt;
+&lt;over the hill/arc:40&gt; &lt;and away/wave:30,2&gt;
+&lt;a turned word/rot:-6/op:70/gap:60&gt;</code></p>
+
+        <h4>Named styles</h4>
+        <p>Name a set of directives once, on its own line, then use it anywhere a directive goes with <code>/@</code> and the name. The naming line isn’t drawn, and one style can use another. The editor underlines any directive it can’t read (a misspelling, a value it doesn’t take, a style or typeface no one has named) and explains why under the poem.</p>
+        <p class="pml-ex" data-try="§style ember = /color:ember/glass/scale:120&#10;the &lt;coals/@ember&gt; and the &lt;sparks/@ember/rot:4&gt;"><code>§style ember = /color:ember/glass/scale:120
+the &lt;coals/@ember&gt; and the &lt;sparks/@ember/rot:4&gt;</code></p>
+
+        <h4>Over many lines, and within each other</h4>
+        <p>A bracket or segment can span lines: open it on one line, close it on a later one, and every line between takes it. Directives right after a closing bracket make it a segment, so <code>[words]/jitter:150</code> works without angle brackets. An alignment alone at the end of a block aligns all its lines. Marks nest: a segment inside a segment takes both sets of directives, its own last. Bold and italic span lines the same way. A bracket that never closes ends with its line, and <code>&lt;3</code> is always a heart.</p>
+        <p class="pml-ex" data-try="[This is a stanza&#10;that should be colored&#10;and centered]/c&#10;{[We are doing something strange&#10;but bear with me, dear}]/jitter:200&#10;&lt;a &lt;nested/scale:150&gt; segment/track:130&gt;"><code>[This is a stanza
+that should be colored
+and centered]/c
+{[We are doing something strange
+but bear with me, dear}]/jitter:200
+&lt;a &lt;nested/scale:150&gt; segment/track:130&gt;</code></p>
+
+        <h4>Rules and stitches</h4>
+        <p>A line of three dashes draws a rule across the page, to divide stanzas. In a segment it takes a width, an alignment and a stitch: a motif sewn along it, pointing down (the default) or up.</p>
+<dl>
+<dt><code>---</code> <code>[---]</code> <code>{---}</code></dt><dd>a rule; an accent colors it</dd>
+<dt><code>&lt;---/50%/c&gt;</code></dt><dd>half the width, centered (<code>l c r</code>)</dd>
+<dt><code>&lt;---/vine/up&gt;</code></dt><dd>a stitch, pointing up</dd>
+<dt><code>/size:150</code> <code>/weight:200</code> <code>/#:ff00aa</code></dt><dd>the motif’s size, the thread’s weight, its color</dd>
+</dl>
+<p class="stitchlist" id="stitchList"></p>
+<p>Borders take the same stitches (Materia → Border Stitch), and an inset box follows a stitched border’s inner edge.</p>
+<p class="pml-ex" data-try="&lt;---/vine/60%/c&gt;"><code>&lt;---/vine/60%/c&gt;</code></p>
+
+<h4>Code</h4>
+<p>Backticks show words exactly as typed, in a monospace face on a small backdrop: for a line of code, or anything marks would otherwise change. Variables (below) still resolve inside; glyphs don’t.</p>
+<p class="pml-ex" data-try="`**not bold**, [not an accent]`"><code>`**not bold**, [not an accent]`</code></p>
+
+<h4>Variables</h4>
+<p>A <code>§</code> and a name is replaced by a value before anything else is read: the surface’s name, tonight’s moon, the look’s spell. They let a page describe itself (the Grimoire’s Instrument Panel is made of them). A name the app doesn’t know stays as typed; <code>\§</code> prints a plain §. On a computer’s keyboard, <code>$</code> works the same before a variable’s name (<code>$SurfName</code>, <code>$style</code>); “$5” stays as typed.</p>
+<dl>
+<dt><code>§SurfName</code> <code>§SurfParamsA</code> <code>§SurfParamsB</code></dt><dd>the surface, its knobs, its hues (with Two Surfaces, the one on top)</dd>
+<dt><code>§MoonPhase!tonight</code> <code>!seed</code> <code>:0.5</code></dt><dd>a moon (−1…1: 0 full, ±1 new)</dd>
+<dt><code>§Glyph!fire</code> <code>§Glyph!materia</code> <code>§UVIcon</code></dt><dd>glyphs, by name</dd>
+<dt><code>§SpellName</code> <code>§Spell</code> <code>§Font</code> <code>§TypeEffect</code></dt><dd>the look</dd>
+<dt><code>§RenderMs</code> <code>§Profile</code> <code>§CacheMB</code> <code>§Canvas</code> <code>§Scale</code> <code>§Build</code></dt><dd>the renderer’s timings and sizes, and the release</dd>
+</dl>
+<p class="pml-ex" data-try="tonight&#x27;s moon: §MoonPhase!tonight, on §SurfName"><code>tonight&#x27;s moon: §MoonPhase!tonight, on §SurfName</code></p>
+
+<h4>Escaping</h4>
+        <p>A backslash before any mark prints the mark itself instead of acting on it: <code>\[text\]</code> prints <code>[text]</code>.</p>
+
+        <h4>Fonts, by index</h4>
+        <p id="fontIndexList" class="fontlist"></p>
+
+      </div>
+    </details>
+
+    <!-- what this tab holds, in a line (Ruby approved, from the usability review) -->
+    <details class="card" data-tab="style" open>
+      <summary class="card-title" data-str="card.form_amp_bearing">  Form &amp; Bearing</summary>
+      <div class="card-grid">
+        <div class="field full">
+          <label data-str="label.aspect_ratio">Aspect Ratio</label>
+          <p class="sub-label" data-str="hint.standard">Standard</p>
+          <div class="radio-group" id="aspectGroup">
+            <div class="radio-btn" data-val="1:1">1:1</div>
+            <div class="radio-btn" data-val="2:3">2:3</div>
+            <div class="radio-btn" data-val="3:4">3:4</div>
+            <div class="radio-btn active" data-val="9:16">9:16</div>
+            <div class="radio-btn" data-val="1:2">1:2</div>
+            <div class="radio-btn" data-val="9:20.5">9:20.5</div>
+          </div>
+          <p class="sub-label" data-str="hint.landscape">Landscape</p>
+          <div class="radio-group" id="aspectGroupWide">
+            <div class="radio-btn" data-val="16:9">16:9</div>
+            <div class="radio-btn" data-val="4:3">4:3</div>
+            <div class="radio-btn" data-val="2:1">2:1</div>
+          </div>
+          <div class="check-row full">
+            <input type="checkbox" id="customSizeToggle">
+            <label for="customSizeToggle" data-str="label.custom_resolution" title="Set the saved image's exact size in pixels, 256 to 4096 on each side.">Custom Resolution</label>
+          </div>
+          <div class="row" id="customSizeRow">
+            <div class="field"><label for="customW" data-str="label.width">Width</label>
+              <input type="number" id="customW" min="256" max="4096" step="1" title="256 to 4096 px" value="2304"></div>
+            <div class="field"><label for="customH" data-str="label.height">Height</label>
+              <input type="number" id="customH" min="256" max="4096" step="1" title="256 to 4096 px" value="4096"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label data-str="label.alignment" title="Where lines sit across the page: left (West), centered (Neutral) or right (East).">Alignment</label>
+          <div class="radio-group" id="alignGroup">
+            <div class="radio-btn active" data-val="left">West</div>
+            <div class="radio-btn" data-val="center">Neutral</div>
+            <div class="radio-btn" data-val="right">East</div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="group-split" data-str="label.attunement_vertical" title="Where the poem sits on the page: top (Crest), middle (Heart) or bottom (Root).">Attunement (Vertical)</label>
+          <div class="radio-group" id="valignGroup">
+            <div class="radio-btn" data-val="top">Crest</div>
+            <div class="radio-btn active" data-val="center">Heart</div>
+            <div class="radio-btn" data-val="bottom">Root</div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="card" data-tab="style" open>
+      <summary class="card-title" data-str="card.builtin_presets">Built-In Presets</summary>
+      <!-- THE PRESET LEVEL'S ACTIONS (ROADMAP H1): more of the look on the page, without opening a section -->
+      <div class="preset-actions">
+        <button class="ghost" id="summonVariationBtn" type="button" data-str="button.summonVariationBtn" title="New random pattern for this surface, sometimes one of its other readings (🜂 🜄 🜁 🜃). Nothing else changes.">⟳ Summon Variation</button>
+        <button class="ghost" id="mutateGentlyBtn" type="button" data-str="button.mutateGentlyBtn" title="Nudge every section slightly: sliders, colors, light, maybe a similar typeface. The surface and locked controls stay.">≈ Mutate Gently</button>
+        <button class="ghost" id="freezeSeedBtn" type="button" aria-pressed="false" data-str="button.freezeSeedBtn" title="Lock the surface seed so presets, dice and variations keep this pattern. Press again to thaw it.">❄︎ Freeze This Seed</button>
+      </div>
+      <input type="search" id="presetSearch" class="preset-search" data-str-ph="ph.preset_search" placeholder="Search looks: a name, a mood, a surface…" autocomplete="off" spellcheck="false" aria-label="Search the presets">
+      <div class="preset-grid" id="presetGrid"></div>
+      <p class="preset-none" id="presetNone" hidden data-str="note.preset_none">No preset matches. Try a mood (rain, gold) or a surface (glass, paper).</p>
+    </details>
+
+    <details class="card" data-tab="style" id="customPresetsCard" open>
+      <summary class="card-title" data-str="card.custom_presets">Custom Presets</summary>
+      <div class="preset-grid" id="customPresetGrid"></div>
+      <p class="hint" id="customPresetsEmpty" data-str="hint.custom_presets_empty">Use ＋ Save this look to keep the current look here, under a name you choose.</p>
+    </details>
+
+
+
+        <!-- what this tab holds, in a line (Ruby approved, from the usability review) -->
+        <details class="card" data-tab="type" open>
+      <summary class="card-title" data-str="card.script_options">Script Options</summary>
+      
+      <div class="card-grid">
+        <div class="field full">
+          <label data-str="label.typeface">Typeface</label>
+          <select id="fontFamily"></select>
+        </div>
+
+        <div class="field">
+          <label data-str="label.inscription_hue">Text Color</label>
+          <div class="color-pair">
+            <input type="text" class="hex-input" id="textColorHex" value="#F2F2EF" data-coloris>
+          </div>
+        </div>
+
+        <div class="field">
+          <label data-str="label.maximum_size_px" title="The largest the text may grow. Below that, the poem is sized to fit the page.">Maximum Size (px)</label>
+          <input type="number" id="maxSize" value="120" min="10" max="400" step="2">
+        </div>
+
+        <div class="field full">
+          <label data-str="label.breathing_room" title="Space between lines, from 0.5× to 2× the normal spacing.">Breathing Room</label>
+          <div class="angle-wrap">
+            <input type="range" id="lineSpacing" min="-1" max="1" step="0.01" value="0">
+            <span class="angle-val" id="lineSpacingVal">1.00x</span>
+          </div>
+        </div>
+        <div class="field full">
+          <label data-str="label.text_margins" title="Space between the text and the page edges, border or inset box. Lower lets the poem grow larger.">Text Margins</label>
+          <div class="angle-wrap">
+            <input type="range" id="textMargin" min="20" max="150" step="5" value="100">
+            <span class="angle-val" id="textMarginVal">100%</span>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="textGradientToggle" title="Fill the text with a gradient instead of one color">
+          <label for="textGradientToggle" data-str="label.radial_gradient_text" title="Fill the text with a gradient of two to four hues instead of one.">Gradient Text?</label>
+        </div>
+        <div class="subblock" id="gradientBlock">
+          <div class="field full">
+            <label data-str="label.aura_stops">Gradient Stops</label>
+            <div class="radio-group" id="textStopsGroup">
+              <div class="radio-btn active" data-val="2">2</div>
+              <div class="radio-btn" data-val="3">3</div>
+              <div class="radio-btn" data-val="4">4</div>
+            </div>
+          </div>
+          <div class="field">
+            <label data-str="label.inscription_hue_2">Text Color 2</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="textColor2Hex" value="#B98A8A" data-coloris>
+            </div>
+          </div>
+          <div class="field" id="textColor3Field" style="display:none;">
+            <label data-str="label.inscription_hue_3">Text Color 3</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="textColor3Hex" value="#C9A876" data-coloris>
+            </div>
+          </div>
+          <div class="field" id="textColor4Field" style="display:none;">
+            <label data-str="label.inscription_hue_4">Text Color 4</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="textColor4Hex" value="#7A8CA3" data-coloris>
+            </div>
+          </div>
+          <div class="field">
+            <label for="textGradientType" data-str="label.text_gradient_shape">Gradient Shape</label>
+            <select id="textGradientType">
+              <option value="linear" data-str="option.text_linear">Linear</option>
+              <option value="mirror" data-str="option.text_mirrored">Mirrored</option>
+              <option value="radial" data-str="option.text_radial">Radial</option>
+              <option value="conic" data-str="option.text_sweep">Sweep</option>
+            </select>
+          </div>
+          <div class="field" id="textAngleField">
+            <label data-str="label.radial_gradient_angle">Gradient Angle</label>
+            <div class="angle-wrap">
+              <input type="range" id="textGradientAngle" list="angleTicks" data-angle min="0" max="360" value="45">
+              <span class="angle-val" id="textGradientAngleVal">45°</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="accent1Toggle" checked title="Color [bracketed] words with the first accent. Off, brackets print as typed.">
+          <label for="accent1Toggle">Allow <code>[Opposition]</code></label>
+        </div>
+        <div class="subblock" id="accent1Block">
+          <div class="field full">
+            <label data-str="label.opposition_hue" title="Color of words in [square brackets].">Opposition Hue</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="accent1ColorHex" value="#C9A876" data-coloris>
+            </div>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="accent2Toggle" checked title="Color {braced} words with the second accent. Off, braces print as typed.">
+          <label for="accent2Toggle">Allow <code>{Conjunction}</code></label>
+        </div>
+        <div class="subblock" id="accent2Block">
+          <div class="field full">
+            <label data-str="label.conjunction_hue" title="Color of words in {braces}.">Conjunction Hue</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="accent2ColorHex" value="#7A8CA3" data-coloris>
+            </div>
+          </div>
+        </div>
+
+        <button class="ghost full" id="randomFontBtn" data-sound="summonType" data-str="button.randomFontBtn">⟳ Summon New Typeface</button>
+      </div>
+    </details>
+
+        <details class="card" data-tab="type">
+      <summary class="card-title" data-str="card.typeface_effects">Text Effects</summary>
+      
+      <div class="card-grid">
+        <p class="hint full">Up to three effects, drawn under the letters in order. A segment can set its own: <code>&lt;word/fx:glow(#fd0,40,70)&gt;</code></p>
+        <div class="fx-slot full" id="fxSlot1">
+          <div class="field">
+            <label data-str="label.fx1_type">Effect 1</label>
+            <select id="fx1Type"><option value="none">None</option></select>
+          </div>
+          <div class="field" id="fx1ColorField">
+            <label data-str="label.fx1_color">Color</label>
+            <input type="text" class="hex-input" id="fx1Color" value="#ffffff" data-coloris>
+          </div>
+          <div class="field full" id="fx1K1Field">
+            <label id="fx1K1Label">—</label>
+            <input type="range" id="fx1K1" min="0" max="100" value="40">
+            <span class="range-val" id="fx1K1Val"></span>
+          </div>
+          <div class="field full" id="fx1K2Field">
+            <label id="fx1K2Label">—</label>
+            <input type="range" id="fx1K2" min="0" max="100" value="70">
+            <span class="range-val" id="fx1K2Val"></span>
+          </div>
+          <div class="field full" id="fx1AngleField">
+            <label data-str="label.fx1_angle">Angle</label>
+            <input type="range" id="fx1Angle" list="angleTicks" data-angle min="0" max="360" value="45">
+            <span class="range-val" id="fx1AngleVal">45°</span>
+          </div>
+        </div>
+        <div class="fx-slot full" id="fxSlot2">
+          <div class="field">
+            <label data-str="label.fx2_type">Effect 2</label>
+            <select id="fx2Type"><option value="none">None</option></select>
+          </div>
+          <div class="field" id="fx2ColorField">
+            <label data-str="label.fx2_color">Color</label>
+            <input type="text" class="hex-input" id="fx2Color" value="#ffffff" data-coloris>
+          </div>
+          <div class="field full" id="fx2K1Field">
+            <label id="fx2K1Label">—</label>
+            <input type="range" id="fx2K1" min="0" max="100" value="40">
+            <span class="range-val" id="fx2K1Val"></span>
+          </div>
+          <div class="field full" id="fx2K2Field">
+            <label id="fx2K2Label">—</label>
+            <input type="range" id="fx2K2" min="0" max="100" value="70">
+            <span class="range-val" id="fx2K2Val"></span>
+          </div>
+          <div class="field full" id="fx2AngleField">
+            <label data-str="label.fx2_angle">Angle</label>
+            <input type="range" id="fx2Angle" list="angleTicks" data-angle min="0" max="360" value="45">
+            <span class="range-val" id="fx2AngleVal">45°</span>
+          </div>
+        </div>
+        <div class="fx-slot full" id="fxSlot3">
+          <div class="field">
+            <label data-str="label.fx3_type">Effect 3</label>
+            <select id="fx3Type"><option value="none">None</option></select>
+          </div>
+          <div class="field" id="fx3ColorField">
+            <label data-str="label.fx3_color">Color</label>
+            <input type="text" class="hex-input" id="fx3Color" value="#ffffff" data-coloris>
+          </div>
+          <div class="field full" id="fx3K1Field">
+            <label id="fx3K1Label">—</label>
+            <input type="range" id="fx3K1" min="0" max="100" value="40">
+            <span class="range-val" id="fx3K1Val"></span>
+          </div>
+          <div class="field full" id="fx3K2Field">
+            <label id="fx3K2Label">—</label>
+            <input type="range" id="fx3K2" min="0" max="100" value="70">
+            <span class="range-val" id="fx3K2Val"></span>
+          </div>
+          <div class="field full" id="fx3AngleField">
+            <label data-str="label.fx3_angle">Angle</label>
+            <input type="range" id="fx3Angle" list="angleTicks" data-angle min="0" max="360" value="45">
+            <span class="range-val" id="fx3AngleVal">45°</span>
+          </div>
+        </div>
+        <input type="hidden" id="underAll" value="">
+        <!-- TEXT CLEARING (Ruby: it belongs with the text): quiets every surface layer behind the words -->
+        <div class="field full">
+          <label data-str="label.text_clearing" title="Fade both surface layers around the letters, so text stays readable over a busy surface.">Text Clearing</label>
+          <input type="range" id="textureClearing" min="0" max="100" value="0">
+          <span class="range-val" id="textureClearingVal">0%</span>
+        </div>
+        <button class="ghost full" id="protectTextBtn" type="button" data-str="button.protectTextBtn" title="Raise Text Clearing until every line has 3:1 contrast. Never lowers it. A line it can't fix is named.">◐ Protect the Text</button>
+      </div>
+    </details>
+
+        <!-- what this tab holds, in a line (Ruby approved, from the usability review) -->
+        <details class="card" data-tab="page" open>
+      <summary class="card-title" data-str="card.backdrop_color">Backdrop Color</summary>
+      <div class="card-grid">
+
+        <div class="field">
+          <label data-str="label.background_hue">Background Hue</label>
+          <div class="color-pair">
+            <input type="text" class="hex-input" id="bgColor1Hex" value="#111113" data-coloris>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <input type="checkbox" id="bgGradientToggle" title="Use a gradient instead of one color">
+          <label for="bgGradientToggle" data-str="label.radial_aura" title="Fill the backdrop with a gradient of two to four hues instead of one.">Background Gradient?</label>
+        </div>
+        <div class="subblock" id="bgGradientBlock">
+          <div class="field full">
+            <label data-str="label.aura_stops2">Gradient Stops</label>
+            <div class="radio-group" id="bgStopsGroup">
+              <div class="radio-btn active" data-val="2">2</div>
+              <div class="radio-btn" data-val="3">3</div>
+              <div class="radio-btn" data-val="4">4</div>
+            </div>
+          </div>
+          <div class="field">
+            <label data-str="label.aura_stop_2">Gradient Stop 2</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="bgColor2Hex" value="#D8CFC0" data-coloris>
+            </div>
+          </div>
+          <div class="field" id="bgColor3Field" style="display:none;">
+            <label data-str="label.aura_stop_3">Gradient Stop 3</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="bgColor3Hex" value="#B8A088" data-coloris>
+            </div>
+          </div>
+          <div class="field" id="bgColor4Field" style="display:none;">
+            <label data-str="label.aura_stop_4">Gradient Stop 4</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="bgColor4Hex" value="#8A7048" data-coloris>
+            </div>
+          </div>
+          <div class="field">
+            <label data-str="label.gradient_shape">Gradient Shape</label>
+            <select id="bgGradientType">
+              <option value="linear" data-str="option.linear">Linear</option>
+              <option value="radial" data-str="option.radial">Radial</option>
+              <option value="rect" data-str="option.rectangular">Rectangular</option>
+              <option value="conic" data-str="option.sweep">Sweep</option>
+              <option value="mirror" data-str="option.mirrored">Mirrored</option>
+            </select>
+          </div>
+          <div class="field" id="bgAngleField">
+            <label data-str="label.arc_angle">Arc Angle</label>
+            <div class="angle-wrap">
+              <input type="range" id="bgGradientAngle" list="angleTicks" data-angle min="0" max="360" value="135">
+              <span class="angle-val" id="bgGradientAngleVal">135°</span>
+            </div>
+          </div>
+          <div class="field full" id="bgCenterXField">
+            <label data-str="label.center_x">Center X</label>
+            <input type="range" id="bgRadialX" min="-50" max="150" value="50">
+            <span class="range-val" id="bgRadialXVal">50%</span>
+          </div>
+          <div class="field full" id="bgCenterYField">
+            <label data-str="label.center_y">Center Y</label>
+            <input type="range" id="bgRadialY" min="-50" max="150" value="50">
+            <span class="range-val" id="bgRadialYVal">50%</span>
+          </div>
+          <div class="field full" id="bgRadiusField">
+            <label data-str="label.radius">Radius</label>
+            <input type="range" id="bgRadialR" min="5" max="300" value="75">
+            <span class="range-val" id="bgRadialRVal">75%</span>
+          </div>
+        </div>
+        <button class="ghost full" id="randomBgBtn" data-sound="summonBackdrop" data-str="button.randomBgBtn">⟳ Summon New Backdrop</button>
+      </div>
+    </details>
+
+    <details class="card" data-tab="page" open>
+      <summary class="card-title" data-str="card.surface_texture">Surface Texture</summary>
+      <div class="card-grid">
+        <div class="check-row">
+          <input type="checkbox" id="textureToggle" checked>
+          <label for="textureToggle" data-str="label.customize_surface">Customize Surface</label>
+        </div>
+        <div class="subblock" id="textureBlock">
+          <!-- THE SURFACE (Ruby's order): Two Surfaces and which one these controls change, then its variant with the four
+               readings beside it (the applied reading's name rides in the variant's own field, quietly), then New Random
+               Surface and Edit in the Athanor, then the surface and the words -->
+          <!-- SURFACE LAYERS: a second surface beneath the first. Every control below edits the layer chosen here (Ruby
+               approved moving this above the picker it switches, from the usability review), and Swap trades them whole
+               (blend, hues, light, seed, locks) -->
+          <div class="layer-bar full" id="layerBar">
+            <div class="check-row">
+              <input type="checkbox" id="baseToggle" title="Add a second surface beneath the first">
+              <label for="baseToggle" data-str="label.base_layer" title="Add a second surface beneath the first, with its own settings and blend.">Two Surfaces</label>
+            </div>
+            <div class="radio-group layer-seg" id="layerSeg" role="group" aria-label="Which surface the settings below change">
+              <button type="button" class="radio-btn active" data-layer="upper" aria-pressed="true" data-str="button.layer_upper" title="Edit the upper surface">Upper</button>
+              <button type="button" class="radio-btn" data-layer="lower" aria-pressed="false" data-str="button.layer_lower" title="Edit the lower surface">Lower</button>
+              <button type="button" class="radio-btn layer-swap" id="layerSwap" data-str="button.layer_swap" title="Swap the upper and lower surfaces, with all their settings and locks">⇅ Swap</button>
+            </div>
+          </div>
+          <div class="field full surface-variant">
+            <label data-str="label.surface_variant">Surface Variant</label>
+            <span class="el-cap" aria-hidden="true" data-str="hint.readings">Readings</span>
+            <div class="surface-pick">
+            <select id="textureType">
+              <!-- grouped by what a surface IS (each group alphabetical); each group's glyph a Runology Archetype that means it (appOptions.js TEXTURE_GROUPS) -->
+              <!-- the Basics live in the Athanor (Open → Basics); kept here hidden, so a look saved with one still opens -->
+              <option value="cells" data-str="option.cells" hidden>Cells</option>
+              <!-- the first Fractured Glaze (Crazing), hidden: looks saved with it still open; its successor is 'crackle' -->
+              <option value="crackedglaze" data-str="option.crazed_glaze" hidden>Crazed Glaze</option>
+              <option value="checker" data-str="option.checkerboard" hidden>Checkerboard</option>
+              <option value="softgradient" data-str="option.gradient" hidden>Gradient</option>
+              <option value="plainnoise" data-str="option.plain_noise" hidden>Plain Noise</option>
+              <option value="polka" data-str="option.polka_dots" hidden>Polka Dots</option>
+              <option value="stripes" data-str="option.stripes" hidden>Stripes</option>
+              <optgroup label="🜃 Paper &amp; Grounds">
+                <option value="ash" data-str="option.burnt_letter">Burnt Letter</option>
+                <option value="coldpress" data-str="option.cold_press">Cold Press</option>
+                <option value="cupring" data-str="option.cup_ring">Cup Ring</option>
+                <option value="linen" data-str="option.linen_tooth">Linen Tooth</option>
+                <option value="oldpaper" data-str="option.old_paper">Old Paper</option>
+                <option value="grain" data-str="option.waking_grain">Waking Grain</option>
+              </optgroup>
+              <optgroup label="🜚 Light, Dust &amp; Feathers">
+                <option value="corvids" data-str="option.corvids">Corvid Feathers</option>
+                <option value="bokeh" data-str="option.dream_bloom">Dream Bloom</option>
+                <option value="feathers" data-str="option.feathers">Feathers</option>
+                <option value="magicparticles" data-str="option.euphoria_dust">Pixie Dust</option>
+                <option value="aurora" data-str="option.aurora_veil">Silk Ribbons</option>
+                <option value="clouds" data-str="option.sleep_haze">Sleep Haze</option>
+                <option value="embers" data-str="option.burning_mana">Sparkler</option>
+              </optgroup>
+              <optgroup label="ᕕ Light to Lay Over">
+                <option value="dappled" data-str="option.dappled">Dappled Leaves</option>
+                <option value="lightleaks" data-str="option.light_leaks">Light Leaks</option>
+                <option value="caustics" data-str="option.caustics">Pool Caustics</option>
+                <option value="windowlight" data-str="option.window_light">Window Light</option>
+              </optgroup>
+              <optgroup label="🜁 Weather">
+                <option value="dewwebs" data-str="option.dewy_webs">Dewy Webs</option>
+                <option value="snow" data-str="option.first_snow">First Snow</option>
+                <option value="rainstreaks" data-str="option.still_rain">Harsh Rain</option>
+                <option value="frost" data-str="option.hoarfrost">Hoarfrost</option>
+                <option value="glassrain" data-str="option.rain_on_glass">Rain on Glass</option>
+                <option value="rainwater" data-str="option.rain_on_water">Rain on Water</option>
+              </optgroup>
+              <optgroup label="🝊 Sky &amp; Cosmos">
+                <option value="aurorasky" data-str="option.aurora">Aurora</option>
+                <option value="blackhole" data-str="option.blackhole">Black Hole</option>
+                <option value="astral" data-str="option.deep_field">Deep Field</option>
+                <option value="moon" data-str="option.fractal_moon">Fractal Moon</option>
+                <option value="pixelspace" data-str="option.pixelspace">Pixel Space</option>
+                <option value="skyring" data-str="option.ring_in_the_sky">Ring in the Sky</option>
+                <option value="ringpaint" data-str="option.ringworld">Ringworld</option>
+                <option value="webb" data-str="option.webb">Webb Sky</option>
+              </optgroup>
+              <optgroup label="🜥 Places &amp; Scenes">
+                <option value="contour" data-str="option.contour">Contour Map</option>
+                <option value="dunes" data-str="option.dunes">Dune Ripples</option>
+                <option value="liminal" data-str="option.liminal">Liminal Spaces</option>
+                <option value="cityscape" data-str="option.cityscape">Night City</option>
+                <option value="landscape" data-str="option.landscape">Painted Landscape</option>
+                <option value="water" data-str="option.scrying_pool">Scrying Pool</option>
+                <option value="inkscroll" data-str="option.inkscroll">Sunrise Scroll</option>
+                <option value="windsea" data-str="option.windsea">Windward Sea</option>
+              </optgroup>
+              <optgroup label="ᘓ Flowers">
+                <option value="botline" data-str="option.botline">Botanical Line</option>
+                <option value="bouquets" data-str="option.bouquets">Bouquets</option>
+                <option value="ditsy" data-str="option.ditsy">Ditsy Print</option>
+                <option value="petals" data-str="option.petals">Fallen Petals</option>
+                <option value="imprints" data-str="option.imprints">Floral Imprints</option>
+                <option value="meadow" data-str="option.meadow">Idyllic Meadow</option>
+                <option value="flowers" data-str="option.lotus_pond">Lotus Pond</option>
+                <option value="macro" data-str="option.macro">Macro Bloom</option>
+              </optgroup>
+              <optgroup label="🜄 Ink &amp; Paint">
+                <option value="flowfield" data-str="option.flow_field">Flow-Field Ink</option>
+                <option value="brushstrokes" data-str="option.painter_s_frustration">Painter's Frustration</option>
+                <option value="inkbleed" data-str="option.rorschach_test">Rorschach Test</option>
+                <option value="hatch" data-str="option.silverpoint_hatch">Silverpoint Hatch</option>
+                <option value="suminagashi" data-str="option.suminagashi">Suminagashi</option>
+                <option value="watercolour" data-str="option.watercolour">Watercolor Wash</option>
+              </optgroup>
+              <optgroup label="Ᏹ Materials &amp; Craft">
+                <option value="brokenglass" data-str="option.broken_glass">Broken Glass</option>
+                <option value="crystal" data-str="option.crystal_leaf">Crystal Leaf</option>
+                <option value="drapery" data-str="option.drapery">Drapery</option>
+                <option value="crackle" data-str="option.fractured_glaze">Fractured Glaze</option>
+                <option value="kintsugi" data-str="option.kintsugi">Kintsugi</option>
+                <option value="spangle" data-str="option.metal_spangle">Metal Spangle</option>
+                <option value="wax" data-str="option.poured_wax">Poured Wax</option>
+                <option value="metalleaf" data-str="option.metal_leaf">Scattered Polygons</option>
+                <option value="stainedglass" data-str="option.stained_glass">Stained Glass</option>
+                <option value="underglass" data-str="option.under_glass">Under Glass</option>
+              </optgroup>
+              <optgroup label="🝓 Pattern &amp; Order">
+                <option value="mathnoise" data-str="option.binary_pattern">Binary Pattern</option>
+                <option value="chladni" data-str="option.chladni">Chladni Sand</option>
+                <option value="circuit" data-str="option.circuit_board">Circuit Board</option>
+                <option value="tessellate" data-str="option.facet_field">Facet Field</option>
+                <option value="guilloche" data-str="option.guilloche">Guilloché</option>
+                <option value="knotwork" data-str="option.knotwork">Knotwork</option>
+                <option value="halftone" data-str="option.90s_dots">Retro Dots</option>
+              </optgroup>
+              <optgroup label="🝆 Grown &amp; Generated">
+                <option value="lichtenberg" data-str="option.lichtenberg">Lichtenberg Figures</option>
+                <option value="moss" data-str="option.moss">Moss on Stone</option>
+                <option value="growth" data-str="option.ruffled_growth">Ruffled Growth</option>
+                <option value="turing" data-str="option.turing_skin">Turing Skin</option>
+                <option value="veins" data-str="option.veins_of_light">Veins of Light</option>
+              </optgroup>
+              <optgroup label="⎐ Signs, Sigils &amp; Cards">
+                <option value="cards" data-str="option.cartomancy">Cartomancy</option>
+                <option value="sigils" data-str="option.sigil_scatter">Sigil Scatter</option>
+                <option value="summoning" data-str="option.summoning_circles">Transmutation Circle</option>
+              </optgroup>
+              <optgroup label="🜉 Your Surfaces" id="athanorGroup">
+                <option value="athanor" id="athanorOption">From the Athanor</option>
+              </optgroup>
+            </select>
+            <div class="element-row" id="elementRow" role="group" aria-label="Four readings of this surface">
+              <button type="button" class="el-btn" data-el="fire"  aria-label="Fire">🜂</button>
+              <button type="button" class="el-btn" data-el="water" aria-label="Water">🜄</button>
+              <button type="button" class="el-btn" data-el="wind"  aria-label="Wind">🜁</button>
+              <button type="button" class="el-btn" data-el="earth" aria-label="Earth">🜃</button>
+            </div>
+            </div>
+            <span class="el-name sr-only" id="elementName" aria-live="polite"></span>
+          </div>
+          <div class="surface-acts full">
+            <button class="ghost" id="randomSurfaceBtn" data-sound="reroll" type="button" data-str="button.randomSurfaceBtn">⟳ New Random Surface</button>
+            <button class="ghost" id="revealSurfaceBtn" data-sound="athanorOpen" type="button" data-str="button.revealSurfaceBtn" title="Open this surface's parts and wires in the Athanor. The page keeps this surface until you Apply your version.">🜉 Edit in the Athanor</button>
+          </div>
+          <!-- THE SURFACE AND THE WORDS sit under the surface's own buttons -->
+          <div class="words-bar full">
+            <!-- THE SURFACE AND THE WORDS (Ruby): the first surface may know where the poem is (Text Aware); the second may be
+                 blended into the letters themselves (Blend with Text); either may shape itself to the words (Shape Aware: round
+                 them on the page, to them in the letters), and either may be cut away by them (Cut Out by Text) -->
+            <div class="layer-words">
+              <div class="check-row words-aware">
+                <input type="checkbox" id="textureTextAware" checked>
+                <label for="textureTextAware" data-str="label.text_aware" title="Let the surface see where the lines are, so effects that follow the poem work. Off, it is drawn as if there were no text.">Text Aware</label>
+              </div>
+              <div class="check-row words-blend">
+                <input type="checkbox" id="textureTextBlend">
+                <label for="textureTextBlend" data-str="label.text_blend" title="Fill the letters with this surface, using its blend and opacity, instead of laying it under the page.">Blend with Text</label>
+              </div>
+              <!-- (Ruby: Cut Out by Text on Shape Aware's row, at its right; the two stay together when the row wraps) -->
+              <div class="words-pair">
+                <div class="check-row words-shape">
+                  <input type="checkbox" id="textureShapeAware">
+                  <label for="textureShapeAware" data-str="label.shape_aware" title="Surfaces that support it make room around the words, or fit the letters with Blend with Text.">Shape Aware</label>
+                </div>
+                <div class="check-row words-cut">
+                  <input type="checkbox" id="textureTextCut">
+                  <label for="textureTextCut" data-str="label.text_cut" title="Cut the letters out of this surface, so what lies beneath it shows through the words. Text effects stay.">Cut Out by Text</label>
+                </div>
+              </div>
+              <!-- SEE THROUGH (Ruby: glass and water "should take the texture below as an input and do something creative
+                   with it"): only for a surface that can bend what lies beneath it -->
+              <div class="check-row see-through" id="seeThroughRow" hidden>
+                <input type="checkbox" id="textureSeeThrough" checked>
+                <label for="textureSeeThrough" data-str="label.see_through" title="Glass, water and crystal bend what lies beneath them (the page, and the lower surface) instead of only lying over it.">See Through</label>
+              </div>
+              <div class="field full words-strength">
+                <label for="textureShapeStrength" data-str="label.shape_strength" title="How fully Shape Aware works. At 100% the surface clears the words completely; lower values only thin it near the lines. A surface built on The Poem keeps clear of the words by its own margin at 100%, less as this goes down, and not at all at 0%.">Shape Strength</label>
+                <input type="range" id="textureShapeStrength" min="0" max="100" value="100">
+                <span class="range-val" id="textureShapeStrengthVal">100%</span>
+              </div>
+            </div>
+          </div>
+          <!-- THE SURFACE'S CONTROLS (Ruby): its sliders and curves under one drop-down heading; Opacity stays outside it -->
+          <details class="controls-fold full" id="texControls" open>
+            <summary><span data-str="label.controls">Controls</span><span class="fold-count" id="texControlsCount"></span>
+              <button type="button" class="rack-btn" id="rackModeBtn" title="Lay out the controls: as knobs and faders when there are many, as rows, or always as knobs and faders">◎</button></summary>
+            <!-- THE DISPLAY LINE: the control being turned, its name and value (and the marks beside it), never under the finger;
+                 its − and + nudge it one step -->
+            <div class="sk-readout" id="texReadout" aria-live="polite"></div>
+            <div class="fold-body" id="texControlsBody">
+              <div class="field full">
+                <label id="texP1Label" data-str="label.x">—</label>
+                <input type="range" id="texP1" min="0" max="100" value="100">
+                <span class="range-val" id="texP1Val"></span>
+              </div>
+              <div class="field full">
+                <label id="texP2Label" data-str="label.x2">—</label>
+                <input type="range" id="texP2" min="0" max="100" value="100">
+                <span class="range-val" id="texP2Val"></span>
+              </div>
+              <div class="field full" id="texP3Field" style="display:none">
+                <label id="texP3Label" data-str="label.form">Form</label>
+                <input type="range" id="texP3" min="0" max="100" value="50">
+                <span class="range-val" id="texP3Val"></span>
+              </div>
+              <div class="field full" id="texP4Field" style="display:none">
+                <label id="texP4Label">Knob 4</label>
+                <input type="range" id="texP4" min="0" max="100" value="0">
+                <span class="range-val" id="texP4Val"></span>
+              </div>
+              <div class="field full" id="texP5Field" style="display:none">
+                <label id="texP5Label">Knob 5</label>
+                <input type="range" id="texP5" min="0" max="100" value="0">
+                <span class="range-val" id="texP5Val"></span>
+              </div>
+              <div class="field full" id="texP6Field" style="display:none">
+                <label id="texP6Label">Knob 6</label>
+                <input type="range" id="texP6" min="0" max="100" value="0">
+                <span class="range-val" id="texP6Val"></span>
+              </div>
+              <div class="field full" id="texP7Field" style="display:none">
+                <label id="texP7Label">Knob 7</label>
+                <input type="range" id="texP7" min="0" max="100" value="0">
+                <span class="range-val" id="texP7Val"></span>
+              </div>
+              <div class="field full" id="texP8Field" style="display:none">
+                <label id="texP8Label">Knob 8</label>
+                <input type="range" id="texP8" min="0" max="100" value="0">
+                <span class="range-val" id="texP8Val"></span>
+              </div>
+              <div class="field full" id="texP9Field" style="display:none">
+                <label id="texP9Label">Knob 9</label>
+                <input type="range" id="texP9" min="0" max="100" value="0">
+                <span class="range-val" id="texP9Val"></span>
+              </div>
+              <div class="field full" id="texP10Field" style="display:none">
+                <label id="texP10Label">Knob 10</label>
+                <input type="range" id="texP10" min="0" max="100" value="0">
+                <span class="range-val" id="texP10Val"></span>
+              </div>
+              <!-- THE CURVE CONTROLS (ROADMAP D4): a graph's Curve Control parts, drawn by hand here. Drag a point; tap or click
+                   the empty pad to add one; double-click or hold a point to remove it; ↺ puts back the graph's own curve -->
+              <div class="field full curve-row tool-hidden" id="texCurve1Row">
+                <div class="curve-head"><label id="texCurve1Label" for="texCurve1Pad">Curve</label>
+                  <button type="button" class="snap-btn curve-reset" id="texCurve1Reset" title="Put back the graph's own curve">↺</button></div>
+                <div class="curve-pad"><canvas id="texCurve1Pad" width="480" height="240" tabindex="0" title="Drag a point to shape the curve; tap the pad to add one; double-tap or hold a point to remove it."></canvas></div>
+                <input type="hidden" id="textureCurve1" value="">
+              </div>
+              <div class="field full curve-row tool-hidden" id="texCurve2Row">
+                <div class="curve-head"><label id="texCurve2Label" for="texCurve2Pad">Curve</label>
+                  <button type="button" class="snap-btn curve-reset" id="texCurve2Reset" title="Put back the graph's own curve">↺</button></div>
+                <div class="curve-pad"><canvas id="texCurve2Pad" width="480" height="240" tabindex="0" title="Drag a point to shape the curve; tap the pad to add one; double-tap or hold a point to remove it."></canvas></div>
+                <input type="hidden" id="textureCurve2" value="">
+              </div>
+            </div>
+          </details>
+          <div class="field full">
+            <label data-str="label.opacity">Opacity</label>
+            <input type="range" id="textureOpacity" min="0" max="100" value="60" data-moon>
+            <span class="range-val" id="textureOpacityVal">60%</span>
+          </div>
+          <div class="field full">
+            <label for="textureBlend" data-str="label.blend_mode">Blend Mode</label>
+            <select id="textureBlend"></select>
+          </div>
+          <div class="tool-row" id="textureToolRow">
+<span id="lightRowHome" hidden></span><div class="field full" id="lightRow">
+            <label data-str="label.light_direction">Light Direction</label>
+            <!-- WHICH LIGHT THE FINGER MOVES (Ruby: a second handle on the dial, chosen as Two Surfaces' Upper and Lower are):
+                 the main light, or the RIM LIGHT, a second light from its own place on the dial in its own color. Shown only
+                 for a surface the page's lights reach (TEXTURE_CAPS rig) -->
+            <div class="radio-group light-seg" id="lightSeg" role="group" aria-label="Which light the dial moves">
+              <button type="button" class="radio-btn active" data-light="main" aria-pressed="true" title="The dial moves the main light"><span class="ls-dot" aria-hidden="true"></span><span data-str="button.light_main">Main</span></button>
+              <button type="button" class="radio-btn" data-light="rim" aria-pressed="false" title="The dial moves the rim light: a second light, from its own place on the dial, in its own color. Moving it turns it on; ⟲ turns it off."><span class="ls-dot" aria-hidden="true"></span><span data-str="button.light_rim">Rim</span></button>
+            </div>
+            <div class="light-dial-row">
+              <div class="light-dial" id="lightDial" role="slider" tabindex="0" aria-label="Light direction: drag from the center toward the light source; farther out is a lower light">
+                <svg viewBox="-50 -50 100 100" aria-hidden="true">
+                  <circle class="ld-tick" data-deg="0" cx="0.0" cy="-45.0" r="2.6"></circle><circle class="ld-tick" data-deg="45" cx="31.82" cy="-31.82" r="2.6"></circle><circle class="ld-tick" data-deg="90" cx="45.0" cy="-0.0" r="2.6"></circle><circle class="ld-tick" data-deg="135" cx="31.82" cy="31.82" r="2.6"></circle><circle class="ld-tick" data-deg="180" cx="0.0" cy="45.0" r="2.6"></circle><circle class="ld-tick" data-deg="225" cx="-31.82" cy="31.82" r="2.6"></circle><circle class="ld-tick" data-deg="270" cx="-45.0" cy="0.0" r="2.6"></circle><circle class="ld-tick" data-deg="315" cx="-31.82" cy="-31.82" r="2.6"></circle>
+                  <!-- 🜚 AS A SHADOW (Ruby: the handle is a light dragged round the ☉ at the middle, and this is the shadow it
+                       casts): the spike and its two curls grow out of the rim on the far side from the light, longer as the
+                       light lowers; the rim light casts its own, in its own colour, as strong as it is -->
+                  <g class="ld-spike ld-rim-spike" id="lightRimSpike" opacity="0">
+                    <polygon class="ld-spike-body" id="lightRimSpikeBody" points="-3.4,-24 3.4,-24 0,-26"></polygon>
+                    <g id="lightRimSpikeCurls"><path class="ld-curl" d="M -3.2 -28.5 c -5.4 1.2 -8.2 -4.2 -4.4 -6.6 c 2.7 -1.5 5.4 1.1 3.1 3.6"></path><path class="ld-curl" d="M 3.2 -28.5 c 5.4 1.2 8.2 -4.2 4.4 -6.6 c -2.7 -1.5 -5.4 1.1 -3.1 3.6"></path></g>
+                  </g>
+                  <g class="ld-spike" id="lightSpike" opacity="0">
+                    <polygon class="ld-spike-body" id="lightSpikeBody" points="-3.4,-24 3.4,-24 0,-26"></polygon>
+                    <g id="lightSpikeCurls"><path class="ld-curl" d="M -3.2 -28.5 c -5.4 1.2 -8.2 -4.2 -4.4 -6.6 c 2.7 -1.5 5.4 1.1 3.1 3.6"></path><path class="ld-curl" d="M 3.2 -28.5 c 5.4 1.2 8.2 -4.2 4.4 -6.6 c -2.7 -1.5 -5.4 1.1 -3.1 3.6"></path></g>
+                  </g>
+                  <!-- where the two shadows cross they mix to white (to black on a light theme), as the handles do: the rim's
+                       shadow drawn again in the overlap colour, seen only through the main shadow's shape -->
+                  <defs><mask id="lightSpikeMask" maskUnits="userSpaceOnUse" x="-50" y="-50" width="100" height="100"><g id="lightSpikeMaskG">
+                    <polygon id="lightSpikeMaskBody" fill="#fff" points="-3.4,-24 3.4,-24 0,-26"></polygon>
+                    <g id="lightSpikeMaskCurls" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M -3.2 -28.5 c -5.4 1.2 -8.2 -4.2 -4.4 -6.6 c 2.7 -1.5 5.4 1.1 3.1 3.6"></path><path d="M 3.2 -28.5 c 5.4 1.2 8.2 -4.2 4.4 -6.6 c -2.7 -1.5 -5.4 1.1 -3.1 3.6"></path></g>
+                  </g></mask></defs>
+                  <g class="ld-spike-overlap" id="lightSpikeOverlap" mask="url(#lightSpikeMask)" opacity="0"><g id="lightSpikeOverlapG">
+                    <polygon class="ld-spike-body" id="lightSpikeOverlapBody" points="-3.4,-24 3.4,-24 0,-26"></polygon>
+                    <g id="lightSpikeOverlapCurls"><path class="ld-curl" d="M -3.2 -28.5 c -5.4 1.2 -8.2 -4.2 -4.4 -6.6 c 2.7 -1.5 5.4 1.1 3.1 3.6"></path><path class="ld-curl" d="M 3.2 -28.5 c 5.4 1.2 8.2 -4.2 4.4 -6.6 c -2.7 -1.5 -5.4 1.1 -3.1 3.6"></path></g>
+                  </g></g>
+                  <!-- ☉: one bold circle; the dot at its heart is the handle -->
+                  <circle class="ld-ring" r="26"></circle>
+                  <!-- past the rim (engine-lit textures only): the light sinks lower -->
+                  <circle class="ld-low" r="33.8"></circle>
+                  <!-- the halfway mark (it catches lightly) and the centre -->
+                  <circle class="ld-half" r="13"></circle>
+                  <circle class="ld-centre" r="1.4"></circle>
+                  <!-- THE SUN'S ARC (in the film's window, on a surface whose dial is the sun): the way it goes over the film,
+                       from where it starts (a ring) to where it ends (a dot), rising and setting along its day -->
+                  <path class="ld-arc" id="lightArc" d="" hidden></path>
+                  <circle class="ld-from" id="lightFromMark" r="2.4" cx="0" cy="0" hidden></circle>
+                  <circle class="ld-to" id="lightToMark" r="2.1" cx="0" cy="0" hidden></circle>
+                  <!-- the rim light's handle, under the main light's; where the two overlap they mix to white (to black on a light
+                       theme), as two lights do -->
+                  <defs><clipPath id="lightMainClip"><circle id="lightMainClipDot" r="5.6" cx="0" cy="0"></circle></clipPath></defs>
+                  <circle class="ld-rim-handle" id="lightRimHandle" r="5.6" cx="0" cy="0"></circle>
+                  <circle class="ld-handle" id="lightHandle" r="5.6" cx="0" cy="0"></circle>
+                  <circle class="ld-overlap" id="lightOverlap" r="5.6" cx="0" cy="0" clip-path="url(#lightMainClip)"></circle>
+                </svg>
+              </div>
+              <button type="button" class="ld-btn ld-reset" id="lightReset" title="Reset the light" aria-label="Reset the light to its default">⟲</button>
+              <button type="button" class="ld-btn ld-centre-btn" id="lightCentre" title="Light from straight overhead" aria-label="Move the light straight overhead, keeping its angle">◎</button>
+              <button type="button" class="ld-btn ld-random" id="lightRandom" data-sound="dialRandom" title="Roll the light, the way the dice roll" aria-label="Roll the light direction, the way the dice roll">⚄</button>
+            </div>
+            <!-- THE AMBIENT LIGHT (Ruby: its strength a slider under the dial, as the camera's zoom is): the light from
+                 everywhere. Halfway is the surface's own; left, deeper shadows; right, softer -->
+            <input type="range" class="cam-zoom light-amb" id="textureAmbient" min="0" max="200" step="1" value="100" aria-label="Ambient light" title="Ambient: the light from everywhere. Halfway is the surface's own; to the left, deeper shadows; to the right, softer.">
+            <!-- (with Rim chosen, the slider is the rim light's strength: its hue's alpha, 0 off) -->
+            <input type="range" class="cam-zoom light-rimk" id="rimStrength" min="0" max="100" step="1" value="0" aria-label="Rim light strength" title="Rim Strength: how bright the rim light is. 0 is off.">
+            <!-- the dial's numbers, shown and typed: the chosen light's angle and how far out it reaches (100 the rim; past it,
+                 lower), and the ambient -->
+            <div class="ld-values">
+              <label>Angle <input type="number" id="lightDegIn" min="0" max="359" step="1" inputmode="numeric">°</label>
+              <label id="lightTiltField">Height <input type="number" id="lightTiltIn" min="0" max="130" step="1" inputmode="numeric">%</label>
+              <label id="lightAmbField">Ambient <input type="number" id="lightAmbIn" min="0" max="200" step="1" inputmode="numeric">%</label>
+              <label id="lightRimKField">Rim <input type="number" id="lightRimKIn" min="0" max="100" step="1" inputmode="numeric">%</label>
+            </div>
+            <input type="hidden" id="textureLightTilt" value="100">
+            <input type="hidden" id="textureLight" value="315">
+            <input type="hidden" id="textureRim" value="135">
+            <input type="hidden" id="textureRimTilt" value="100">
+          <input type="hidden" id="activeSpell" value="">
+          </div>
+          <!-- THE CAMERA DIAL (Ruby: a second dial, the camera's, so the light dial is the light's alone). Drag from the
+               middle toward where the camera stands: the middle looks straight down (or, on Ringworld, straight up),
+               the rim looks low across; the slider under it (or a wheel, or a pinch) zooms. While it moves, a wireframe guide shows
+               the shot before the surface is made. Shown only for a surface with a camera. -->
+          <span id="cameraRowHome" hidden></span><div class="field full tool-idle" id="cameraRow">
+            <label data-str="label.camera">Camera</label>
+            <!-- THE ZOOM on top (Ruby), where the light's Main / Rim sits, so the two dials stand level and take the same room;
+                 a wheel or a pinch on the dial zooms too; halfway is 100%, the ends 25% and 400% -->
+            <div class="cam-zoom-row">
+              <label for="cameraZoomSlider" data-str="label.zoom">Zoom</label>
+              <input type="range" class="cam-zoom" id="cameraZoomSlider" min="-200" max="200" step="1" value="0" title="Zoom: left is wider, right is closer">
+            </div>
+            <div class="light-dial-row">
+              <div class="light-dial cam-dial" id="cameraDial" role="slider" tabindex="0" aria-label="Camera: the center looks straight down; drag toward the rim to look lower across the ground">
+                <svg viewBox="-50 -50 100 100" aria-hidden="true">
+                  <circle class="ld-tick" data-deg="0" cx="0.0" cy="-45.0" r="2.6"></circle><circle class="ld-tick" data-deg="45" cx="31.82" cy="-31.82" r="2.6"></circle><circle class="ld-tick" data-deg="90" cx="45.0" cy="0.0" r="2.6"></circle><circle class="ld-tick" data-deg="135" cx="31.82" cy="31.82" r="2.6"></circle><circle class="ld-tick" data-deg="180" cx="0.0" cy="45.0" r="2.6"></circle><circle class="ld-tick" data-deg="225" cx="-31.82" cy="31.82" r="2.6"></circle><circle class="ld-tick" data-deg="270" cx="-45.0" cy="0.0" r="2.6"></circle><circle class="ld-tick" data-deg="315" cx="-31.82" cy="-31.82" r="2.6"></circle>
+                  <!-- its own face (the usability review: it looked like the light dial with other buttons): a viewfinder's
+                       corners round a ring drawn as a lens barrel -->
+                  <path class="cam-corner" d="M -42 -30 V -42 H -30 M 30 -42 H 42 V -30 M 42 30 V 42 H 30 M -30 42 H -42 V 30"></path>
+                  <circle class="ld-ring cam-ring" r="26"></circle>
+                  <circle class="ld-half" r="13"></circle>
+                  <!-- what the camera sees: a frame round the middle, smaller as it zooms in -->
+                  <rect class="cam-frame" id="cameraFrame" x="-9" y="-12" width="18" height="24"></rect>
+                  <line class="cam-sight" id="cameraSight" x1="0" y1="0" x2="0" y2="0"></line>
+                  <circle class="ld-centre" r="1.4"></circle>
+                  <circle class="ld-handle cam-handle" id="cameraHandle" r="5.6" cx="0" cy="0"></circle>
+                </svg>
+              </div>
+              <button type="button" class="ld-btn ld-reset" id="cameraReset" title="Reset the camera" aria-label="Reset the camera">⟲</button>
+            </div>
+            <div class="ld-values cam-values">
+              <label>Turn <input type="number" id="cameraTurnIn" min="0" max="359" step="1" inputmode="numeric">°</label>
+              <label>View <input type="number" id="cameraViewIn" min="0" max="100" step="1" inputmode="numeric">%</label>
+            </div>
+            <input type="hidden" id="cameraTurn" value="0">
+            <input type="hidden" id="cameraView" value="0">
+            <input type="hidden" id="cameraZoom" value="100">
+          </div>
+          <!-- THE HUES, IN THREE GROUPS (Ruby: "group the texture hues, material and lighting engine hues"), each under a
+               heading that hides when none of its hues shows: the LIGHTS' colors beside the dial that places them (the main
+               light's, the rim light's, its alpha its strength, the ambient's); the SURFACE's own colors (up to six, named by
+               the surface; a surface's Ground or Snow Hue joins them, moved here by appEvents); the MATERIAL's (its glow,
+               the tint of its shine and of its shadows) -->
+          <div class="field full hue-head" id="hueHeadLight"><span data-str="label.hues_light">Light Colors</span></div>
+          <div class="field full tool-hidden" id="tint6Row">
+            <label id="tint6Label" data-str="label.diffuse_hue" title="The color of the main light, on everything it reaches. White leaves it unchanged; alpha sets the strength.">Main Light</label>
+            <input type="text" id="textureTint6Hex" value="#FFFFFF" data-coloris>
+          </div>
+          <div class="field full tool-hidden" id="tint7Row">
+            <label id="tint7Label" data-str="label.rim_hue" title="The rim light: a second light from its own place on the dial (Rim, above it). Its color; its alpha is how strong it is, and 0 turns it off.">Rim Light</label>
+            <input type="text" id="textureTint7Hex" value="#CFE3FF00" data-coloris>
+          </div>
+          <div class="field full tool-hidden" id="tint8Row">
+            <label id="tint8Label" data-str="label.ambient_hue" title="The color of the light from everywhere, strongest in the shade. White leaves it unchanged; alpha sets the strength.">Ambient Light</label>
+            <input type="text" id="textureTint8Hex" value="#FFFFFF" data-coloris>
+          </div>
+          <div class="field full hue-head" id="hueHeadSurface"><span data-str="label.hues_surface">Surface Colors</span></div>
+          <div class="field full" id="tint1Row">
+            <label id="tint1Label" data-str="label.tint">First Hue</label>
+            <input type="text" id="textureTint1Hex" value="#7A2B2B" data-coloris>
+          </div>
+          <div class="field full" id="tint2Row">
+            <label id="tint2Label" data-str="label.second_tint">Second Hue</label>
+            <input type="text" id="textureTint2Hex" value="#8A6A3C" data-coloris>
+          </div>
+          <!-- (a surface's third to sixth hues, where it has them: ROADMAP L0) -->
+          <div class="field full tool-hidden" id="tint9Row">
+            <label id="tint9Label" data-str="label.hue_3">Third Hue</label>
+            <input type="text" id="textureTint9Hex" value="#808080" data-coloris>
+          </div>
+          <div class="field full tool-hidden" id="tint10Row">
+            <label id="tint10Label" data-str="label.hue_4">Fourth Hue</label>
+            <input type="text" id="textureTint10Hex" value="#808080" data-coloris>
+          </div>
+          <div class="field full tool-hidden" id="tint11Row">
+            <label id="tint11Label" data-str="label.hue_5">Fifth Hue</label>
+            <input type="text" id="textureTint11Hex" value="#808080" data-coloris>
+          </div>
+          <div class="field full tool-hidden" id="tint12Row">
+            <label id="tint12Label" data-str="label.hue_6">Sixth Hue</label>
+            <input type="text" id="textureTint12Hex" value="#808080" data-coloris>
+          </div>
+          <div class="field full hue-head" id="hueHeadMaterial"><span data-str="label.hues_material">Material Colors</span></div>
+          <div class="field full tool-hidden" id="tint5Row">
+            <label id="tint5Label" data-str="label.fifth_hue" title="Light glowing from within the surface. Black is none.">Glow Hue</label>
+            <input type="text" id="textureTint5Hex" value="#000000" data-coloris>
+          </div>
+          <div class="field full tool-hidden" id="tint3Row">
+            <label id="tint3Label" data-str="label.highlight_hue" title="Tints the shine where light catches the surface. White leaves it unchanged; alpha sets the strength.">Shine Hue</label>
+            <input type="text" id="textureTint3Hex" value="#FFFFFF" data-coloris>
+          </div>
+          <div class="field full tool-hidden" id="tint4Row">
+            <label id="tint4Label" data-str="label.shade_hue" title="Tints the shadows, like sky light bouncing in. White leaves them unchanged; alpha sets the strength.">Shadow Hue</label>
+            <input type="text" id="textureTint4Hex" value="#FFFFFF" data-coloris>
+          </div>
+          <div class="field full" id="seedRow">
+            <label data-str="label.texture_seed">Texture Seed</label>
+            <div class="row">
+              <div class="field">
+                <!-- the seed is a NUMBER (saved, shared, locked as one), shown as its PHRASE: type either, or any words -->
+                <div class="seed-field">
+                  <input type="text" id="textureSeedWords" spellcheck="false" autocomplete="off" aria-label="Texture seed: type a phrase, a number or any words">
+                  <div class="seed-scroll" id="textureSeedScroll" aria-hidden="true"><div class="seed-thumb"></div></div>
+                </div>
+                <input type="number" id="textureSeedValue" value="12345" step="1" hidden>
+              </div>
+              <button class="ghost seed-moon" id="textureSeedReroll" data-sound="reroll" type="button" aria-label="Reroll the seed"></button>
+            </div>
+          </div>
+          </div>
+        </div>
+
+      </div>
+    </details>
+
+    <details class="card" data-tab="page">
+      <summary class="card-title" data-str="card.border_options">Border Options</summary>
+      <div class="card-grid">
+        <div class="check-row">
+          <input type="checkbox" id="borderToggle" checked>
+          <label for="borderToggle" data-str="label.enable_border">Enable Border</label>
+        </div>
+        <div class="subblock" id="borderBlock">
+          <div class="field full">
+            <label data-str="label.border_hue">Border Hue</label>
+            <div class="color-pair">
+              <input type="text" class="hex-input" id="borderColorHex" value="#C9A876" data-coloris>
+            </div>
+          <div class="check-row full">
+            <input type="checkbox" id="borderGradientToggle" title="Use a gradient instead of one color">
+            <label for="borderGradientToggle" data-str="label.radial_gradient_border">Gradient Border?</label>
+          </div>
+          <div class="field" id="borderColor2Field">
+            <label data-str="label.border_hue_2">Border Hue 2</label>
+            <input type="text" id="borderColor2Hex" value="#9B7FE8" data-coloris>
+          </div>
+          <div class="field" id="borderColor3Field">
+            <label data-str="label.border_hue_3">Border Hue 3</label>
+            <input type="text" id="borderColor3Hex" value="#7FD4C1" data-coloris>
+          </div>
+          <div class="field full" id="borderAngleField">
+            <label data-str="label.border_angle">Gradient Angle</label>
+            <input type="range" id="borderGradientAngle" list="angleTicks" data-angle min="0" max="360" value="45">
+            <span class="range-val" id="borderGradientAngleVal">45°</span>
+          </div>
+          <div class="field full">
+            <label data-str="label.bloom" title="A soft glow around the border, in the border's own colors.">Bloom</label>
+            <input type="range" id="borderBloom" min="0" max="100" value="0">
+            <span class="range-val" id="borderBloomVal">0</span>
+          </div>
+          </div>
+          <div class="field">
+            <label data-str="label.border_stitch" title="Draw the border as a stitched motif instead of a plain line. Its size follows Thickness.">Border Stitch</label>
+            <select id="borderStitch" data-link="cardStitch" data-link-switch="cardLink"><option value="solid">Solid</option></select>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="borderStitchOut" data-link="cardStitchOut" data-link-switch="cardLink">
+            <label for="borderStitchOut" data-str="label.border_stitch_out" title="Point the stitch toward the page edge instead of inward.">Points Outward?</label>
+          </div>
+          <div class="field">
+            <label data-str="label.border_blend" title="How the border line mixes with what lies under it.">Border Blend</label>
+            <select id="borderBlend"><option value="source-over">Normal</option><option value="overlay">Overlay</option><option value="hard-light">Hard Light</option><option value="soft-light">Soft Light</option><option value="color-dodge">Color Dodge</option><option value="screen">Screen</option><option value="color-burn">Color Burn</option><option value="multiply">Multiply</option></select>
+          </div>
+          <div class="field">
+            <label data-str="label.bloom_blend" title="How the border's glow mixes with what lies under it.">Bloom Blend</label>
+            <select id="borderBloomBlend"><option value="source-over">Normal</option><option value="overlay">Overlay</option><option value="hard-light">Hard Light</option><option value="soft-light">Soft Light</option><option value="color-dodge">Color Dodge</option><option value="screen">Screen</option><option value="color-burn">Color Burn</option><option value="multiply">Multiply</option></select>
+          </div>
+          <div class="field full">
+            <label data-str="label.thickness">Thickness</label>
+            <input type="range" id="borderThickness" data-link="cardThickness" data-link-switch="cardLink" min="1" max="40" value="2">
+            <span class="range-val" id="borderThicknessVal">2px</span>
+          </div>
+          <div class="field full">
+            <label data-str="label.offset" title="Distance from the page edge to the border.">Offset</label>
+            <input type="range" id="borderOffset" data-link="cardOffset" data-link-switch="cardLink" min="0" max="400" value="14">
+            <span class="range-val" id="borderOffsetVal">14px</span>
+          </div>
+          <div class="field full">
+            <label data-str="label.grain" title="Speckles the border's glow. Works only when Bloom is above 0.">Grain</label>
+            <input type="range" id="borderGrain" min="0" max="100" value="0">
+            <span class="range-val" id="borderGrainVal">0%</span>
+          </div>
+          <div class="check-row full">
+            <input type="checkbox" id="borderRounded" data-link="cardRounded" data-link-switch="cardLink">
+            <label for="borderRounded" data-str="label.rounded_corners">Rounded Corners?</label>
+          </div>
+          <div class="field full" id="borderRadiusField">
+            <label data-str="label.roundedness">Roundedness</label>
+            <input type="range" id="borderRadius" data-link="cardRadius" data-link-switch="cardLink" min="0" max="400" value="60">
+            <span class="range-val" id="borderRadiusVal">60px</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="card" data-tab="page" id="insetPanel">
+      <summary class="card-title" data-str="card.inset_box">Inset Box</summary>
+      <div class="card-grid">
+        <div class="check-row full">
+          <input type="checkbox" id="cardToggle">
+          <label for="cardToggle" data-str="label.inset_box">Inset Box?</label>
+        </div>
+        <div class="subblock" id="cardBlock">
+          <div class="field full">
+            <label data-str="label.box_hue">Box Hue</label>
+            <input type="text" class="hex-input" id="cardColor1Hex" value="#FFF6EE" data-coloris>
+          </div>
+          <div class="check-row full">
+            <input type="checkbox" id="cardGradientToggle" title="Use a gradient instead of one color">
+            <label for="cardGradientToggle" data-str="label.box_gradient">Box Gradient?</label>
+          </div>
+          <div class="field" id="cardColor2Field">
+            <label data-str="label.box_hue_2">Box Hue 2</label>
+            <input type="text" class="hex-input" id="cardColor2Hex" value="#F2E2EA" data-coloris>
+          </div>
+          <div class="field" id="cardTypeField">
+            <label data-str="label.box_gradient_shape">Gradient Shape</label>
+            <select id="cardGradientType">
+              <option value="linear" data-str="option.box_linear">Linear</option>
+              <option value="radial" data-str="option.box_radial">Radial</option>
+              <option value="rect" data-str="option.box_rectangular">Rectangular</option>
+              <option value="conic" data-str="option.box_sweep">Sweep</option>
+              <option value="mirror" data-str="option.box_mirrored">Mirrored</option>
+            </select>
+          </div>
+          <div class="field full" id="cardAngleField">
+            <label data-str="label.box_arc_angle">Arc Angle</label>
+            <input type="range" id="cardGradientAngle" list="angleTicks" data-angle min="0" max="360" value="90">
+            <span class="range-val" id="cardGradientAngleVal">90°</span>
+          </div>
+          <div class="field full">
+            <label data-str="label.box_opacity">Opacity</label>
+            <input type="range" id="cardOpacity" min="0" max="100" value="70" data-moon>
+            <span class="range-val" id="cardOpacityVal"></span>
+          </div>
+          <div class="field full">
+            <label data-str="label.box_blend_mode">Blend Mode</label>
+            <select id="cardBlend">
+              <option value="source-over">Normal</option><option value="multiply">Multiply</option>
+              <option value="screen">Screen</option><option value="overlay">Overlay</option>
+              <option value="soft-light">Soft Light</option><option value="hard-light">Hard Light</option>
+              <option value="darken">Darken</option><option value="lighten">Lighten</option>
+              <option value="color-dodge">Color Dodge</option><option value="color-burn">Color Burn</option>
+              <option value="lighter">Linear Dodge</option><option value="difference">Difference</option>
+              <option value="exclusion">Exclusion</option><option value="hue">Hue</option>
+              <option value="saturation">Saturation</option><option value="color">Color</option>
+              <option value="luminosity">Luminosity</option>
+              <option value="vivid-light">Vivid Light ⚡</option><option value="linear-light">Linear Light ⚡</option>
+              <option value="pin-light">Pin Light ⚡</option><option value="linear-burn">Linear Burn ⚡</option>
+              <option value="subtract">Subtract ⚡</option><option value="divide">Divide ⚡</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label data-str="label.box_glass" title="An effect on what shows through the box, such as frosted glass, a lens or a prism.">Glass</label>
+            <select id="cardFx">
+              <option value="none" data-str="option.glass_none">None</option>
+              <option value="frost" data-str="option.glass_frost">Frosted Glass</option>
+              <option value="lens" data-str="option.glass_lens">Lens</option>
+              <option value="reeded" data-str="option.glass_reeded">Reeded Glass</option>
+              <option value="pixel" data-str="option.glass_pixel">Pixel Mosaic</option>
+              <option value="emboss" data-str="option.glass_emboss">Emboss</option>
+              <option value="prism" data-str="option.glass_prism">Prism</option>
+            </select>
+          </div>
+          <div class="field full" id="cardFxAmountField">
+            <label data-str="label.glass_strength">Strength</label>
+            <input type="range" id="cardFxAmount" min="0" max="100" value="50">
+            <span class="range-val" id="cardFxAmountVal">50</span>
+          </div>
+          <div class="field full" id="cardFxScaleField">
+            <label id="cardFxScaleLabel" data-str="label.glass_scale">Scale</label>
+            <input type="range" id="cardFxScale" min="0" max="100" value="50">
+            <span class="range-val" id="cardFxScaleVal">50</span>
+          </div>
+          <div class="check-row full link-row">
+            <input type="checkbox" id="cardLink" checked>
+            <label for="cardLink" data-str="label.box_link" title="While on, the box's offset, thickness, stitch and corners match the border's, both ways.">⛓ Shape Linked to Border</label>
+          </div>
+          <div class="field full">
+            <label data-str="label.box_offset" title="Distance from the page edge to the box.">Offset</label>
+            <input type="range" id="cardOffset" min="0" max="400" value="14" data-link="borderOffset" data-link-switch="cardLink">
+            <span class="range-val" id="cardOffsetVal">14px</span>
+          </div>
+          <div class="field full">
+            <label data-str="label.box_thickness">Thickness</label>
+            <input type="range" id="cardThickness" min="1" max="40" value="2" data-link="borderThickness" data-link-switch="cardLink">
+            <span class="range-val" id="cardThicknessVal">2px</span>
+          </div>
+          <div class="field">
+            <label data-str="label.box_stitch" title="Shape the box's edge like a stitch motif instead of a straight line.">Edge Stitch</label>
+            <select id="cardStitch" data-link="borderStitch" data-link-switch="cardLink"><option value="solid">Solid</option></select>
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="cardStitchOut" data-link="borderStitchOut" data-link-switch="cardLink">
+            <label for="cardStitchOut" data-str="label.box_stitch_out" title="Point the edge stitch toward the page edge instead of inward.">Points Outward?</label>
+          </div>
+          <div class="check-row full">
+            <input type="checkbox" id="cardRounded" data-link="borderRounded" data-link-switch="cardLink">
+            <label for="cardRounded" data-str="label.box_rounded">Rounded Corners?</label>
+          </div>
+          <div class="field full" id="cardRadiusField">
+            <label data-str="label.box_roundedness">Roundedness</label>
+            <input type="range" id="cardRadius" min="0" max="400" value="60" data-link="borderRadius" data-link-switch="cardLink">
+            <span class="range-val" id="cardRadiusVal">60px</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+
+    <details class="card" data-tab="page">
+      <summary class="card-title" data-str="card.vignette_options">Vignette Options</summary>
+      <div class="card-grid">
+        <div class="check-row">
+          <input type="checkbox" id="vignetteToggle">
+          <label for="vignetteToggle" data-str="label.enable_vignette">Enable Vignette</label>
+        </div>
+        <div class="subblock" id="vignetteBlock">
+          <div class="field full">
+            <label data-str="label.blend_mode2" title="How the vignette mixes with the page. Lighten and Color Dodge brighten the edges instead of darkening them.">Blend Mode</label>
+            <select id="vignetteBlend">
+              <option value="overlay" data-str="option.overlay">Overlay</option>
+              <option value="color-burn" data-str="option.color_burn">Color Burn</option>
+              <option value="color-dodge" data-str="option.color_dodge">Color Dodge</option>
+              <option value="lighten" data-str="option.lighten">Lighten</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label data-str="label.intensity" title="How strongly the edges darken (or brighten, with Lighten or Color Dodge).">Intensity</label>
+            <div class="angle-wrap">
+              <input type="range" id="vignetteIntensity" min="0" max="100" value="50">
+              <span class="angle-val" id="vignetteIntensityVal">50%</span>
+            </div>
+          </div>
+          <div class="field full">
+            <label data-str="label.aperture" title="Where the falloff begins: low darkens most of the page, high only the corners.">Aperture</label>
+            <input type="range" id="vignetteAperture" min="0" max="100" value="35">
+            <span class="range-val" id="vignetteApertureVal">35</span>
+          </div>
+          <div class="field full">
+            <label data-str="label.centre_x" title="The vignette's horizontal center, as a percent of the page width.">Center X</label>
+            <input type="range" id="vignetteCx" min="-50" max="150" value="50">
+            <span class="range-val" id="vignetteCxVal">50</span>
+          </div>
+          <div class="field full">
+            <label data-str="label.centre_y" title="The vignette's vertical center, as a percent of the page height.">Center Y</label>
+            <input type="range" id="vignetteCy" min="-50" max="150" value="50">
+            <span class="range-val" id="vignetteCyVal">50</span>
+          </div>
+          <div class="field full">
+            <label data-str="label.grit" title="Speckle in the vignette, thickest where it is strongest.">Grit</label>
+            <input type="range" id="vignetteNoise" min="0" max="100" value="0">
+            <span class="range-val" id="vignetteNoiseVal">0</span>
+          </div>
+        </div>
+
+            </div>
+    </details>
+
+    <!-- KINESIS (Ruby): on a desktop the Moving Image's cards move here from their sheet (appEvents.js, placeKinesis) -->
+    <div class="card kinesis-card" data-tab="film" id="kinesisPanel"></div>
+
+    <!-- what this tab holds, in a line (Ruby approved, from the usability review) -->
+    <!-- the visible way to the Moving Image (Apple: a hidden gesture needs a visible way too), as well as holding Save -->
+    <details class="card" data-tab="more" open>
+      <summary class="card-title" data-str="card.moving">Moving Image</summary>
+      <p class="hint" data-str="moving.eso_hint">The page as a short film: its camera turning, its light or its day going round, or one look easing into another. Holding Save image opens it too.</p>
+      <button class="ghost" id="movingOpenBtn" type="button" data-str="moving.eso_open">Make a film of the page…</button>
+    </details>
+    <details class="card" data-tab="more">
+      <summary class="card-title" data-str="card.appearance">Interface</summary>
+      <div class="field full">
+        <label for="uiTheme" data-str="label.theme">Theme</label>
+        <select id="uiTheme">
+          <option value="rose" data-str="option.rose">Rosé</option>
+          <option value="aether" data-str="option.aether">Aether</option>
+          <option value="fathom" data-str="option.fathom">Fathom</option>
+          <option value="vellum" data-str="option.vellum">Vellum</option>
+        </select>
+      </div>
+      <p class="hint theme-note" id="themeNote"></p>
+      <!-- sound: on or off, and how loud; nothing more to read -->
+      <div class="sound-row">
+        <input type="checkbox" id="soundToggle" class="switch">
+        <label for="soundToggle" data-str="label.soundToggle">Sound</label>
+        <input type="range" id="soundVolume" min="0" max="100" step="1" value="40" aria-label="Sound volume" title="Volume">
+      </div>
+      <!-- hints: written out under every section's controls, or only where ⓘ asks (Ruby: both smaller and switchable,
+           since the page's density matters too); this browser's preference, never part of a look -->
+      <!-- haptics: a tick under the finger as a knob or fader crosses a mark (Android's Chrome; this browser's preference) -->
+      <div class="sound-row">
+        <input type="checkbox" id="hapticsToggle" class="switch" checked>
+        <label for="hapticsToggle" data-str="label.hapticsToggle" title="A small tick under your finger as a knob or fader crosses a mark, where the phone can give one.">Haptics</label>
+      </div>
+      <div class="sound-row">
+        <input type="checkbox" id="hintsToggle" class="switch">
+        <label for="hintsToggle" data-str="label.hintsToggle" title="Write every section's hints under its controls. Off: ⓘ in a section's heading shows that section's alone.">Hints</label>
+      </div>
+    </details>
+    <details class="card" data-tab="more" id="spellPanel" open>
+      <summary class="card-title" data-str="card.spellcrafting">Spellcrafting</summary>
+      <div style="margin-top:6px;">
+        <p class="hint hint-extra" style="margin:0 0 6px;" data-str="hint.spells_are_looks">Spells keep looks: every setting, but not the poem's words.</p>
+        <div class="spell-wheel" id="spellWheel"></div>
+        <p class="hint" id="spellEmpty" style="margin:5px 0 0;" data-str="hint.create_saves_the_current_look_as_a">Create saves the current look as a spell. Invoke puts it back on the page.</p>
+        <div class="btn-row">
+          <button class="btn-major" id="spellCreateBtn" title="Save the current look as a new spell" data-sound="spellCreate" type="button" disabled data-str="button.spellCreateBtn">Create</button>
+          <button class="btn-major" id="spellApplyBtn" title="Apply the selected spell's look to the page" data-sound="spellApply" type="button" disabled data-str="button.spellApplyBtn">Invoke</button>
+          <button class="ghost" id="spellShareBtn" title="Copy a link to the selected spell, or name and share the current look" data-sound="spellShare" type="button" disabled data-str="button.spellShareBtn">Share</button>
+          <button class="btn-danger" id="spellDeleteBtn" title="Delete the selected spell from this browser" data-sound="spellDissolve" type="button" disabled data-str="button.spellDeleteBtn">Dissolve</button>
+        </div>
+        <details class="subcard">
+          <summary>Advanced</summary>
+          <div class="btn-row">
+            <button class="ghost" id="spellExportBtn" title="Show all your spells as JSON text, to copy and keep" type="button" data-str="button.spellExportBtn">Export JSON</button>
+            <button class="ghost" id="spellImportBtn" title="Add spells from JSON text made by Export JSON" type="button" data-str="button.spellImportBtn">Import JSON</button>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details class="card" data-tab="more" id="grimoirePanel" open>
+      <summary class="card-title" data-str="card.grimoire">Grimoire</summary>
+      <div style="margin-top:6px;">
+        <p class="hint hint-extra" style="margin:0 0 6px;" data-str="hint.grimoire_keeps_words">The Grimoire keeps poems: the words only. Choose one, then Invoke or Dissolve.</p>
+        <div class="field full">
+          <div id="grimoireList" class="grimoire-list" role="listbox" aria-label="Grimoire"></div>
+        </div>
+        <p class="hint" id="grimoireEmpty" style="margin:5px 0 0;" data-str="hint.the_grimoire_is_empty_record_a_poe">The Grimoire is empty. Record saves your poem's text here.</p>
+        <div class="btn-row">
+          <button class="btn-major" id="poemSaveBtn" title="Save the poem's text to the Grimoire" data-sound="poemRecord" type="button" disabled data-str="button.poemSaveBtn">Record</button>
+          <button class="btn-major" id="poemApplyBtn" title="Replace the poem in the editor with the selected one" type="button" disabled data-str="button.poemApplyBtn">Invoke</button>
+          <button class="btn-danger" id="poemDeleteBtn" title="Delete the selected poem from the Grimoire" type="button" disabled data-str="button.poemDeleteBtn">Dissolve</button>
+        </div>
+        <!-- the spell code, faint, in the corner opposite the credit: part of the look (spells and shares keep it) -->
+        <div class="check-row spell-mark-row" style="margin-top:8px;">
+          <input type="checkbox" id="spellMark" checked title="Show this look's spell code in the corner">
+          <label for="spellMark" data-str="label.spell_mark" title="Add a faint code for this look's settings in the corner opposite your credit">Show Spell Code</label>
+        </div>
+        <details class="subcard">
+          <summary>Advanced</summary>
+          <div class="btn-row">
+            <button class="ghost" id="poemExportBtn" title="Show all your poems as JSON text, to copy and keep" type="button" data-str="button.poemExportBtn">Export JSON</button>
+            <button class="ghost" id="poemImportBtn" title="Add poems from JSON text made by Export JSON" type="button" data-str="button.poemImportBtn">Import JSON</button>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <!-- the Athanor's graph, saved with the look (the editor itself opens from 🜉 The Athanor, at the top) -->
+    <input type="hidden" id="forgeGraph" value="">
+
+    <details class="card" data-tab="more" id="advancedPanel">
+      <summary class="card-title" style="cursor:pointer;" data-str="card.workbench">Workbench</summary>
+      <div class="card-grid" style="margin-top:8px;">
+        <div class="check-row full">
+          <input type="checkbox" id="fullPreview">
+          <label for="fullPreview" data-str="label.full_preview">Full-Size Preview (slower; exactly as saved)</label>
+        </div>
+        <div class="field full">
+          <textarea id="advancedJson" style="min-height:140px; font-family:'Courier Prime',monospace; font-size:11px;"></textarea>
+        </div>
+        <button class="ghost" id="advancedRefreshBtn" title="Fill the box with the page's current settings, as JSON" type="button" data-str="button.advancedRefreshBtn">↻ Refresh</button>
+        <button class="ghost" id="advancedCopyBtn" title="Copy the JSON in the box" type="button" data-str="button.advancedCopyBtn">⧉ Copy</button>
+        <button class="ghost full" id="advancedLoadBtn" title="Apply the settings in the box to the page" type="button" data-str="button.advancedLoadBtn">⇩ Load settings from JSON above</button>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="stage">
+    <div class="canvas-wrap">
+      <canvas id="poemCanvas" width="2304" height="4096"></canvas>
+      <div class="work-bar" aria-hidden="true"><i></i></div>
+      <p class="working-line" id="workingLine" aria-live="polite"></p>
+      <button class="reset-view-btn" id="resetViewBtn" type="button" title="Reset the preview's size, zoom and position (0)" data-str="button.resetViewBtn">⟲</button>
+      <button class="reset-view-btn history-btn" id="undoBtn" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+      <button class="reset-view-btn history-btn" id="redoBtn" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+      <button class="reset-view-btn" id="filmBtn" type="button" title="Show or hide the history filmstrip (H)" aria-label="History filmstrip">🎞</button>
+      <div class="filmstrip" id="filmstrip" aria-label="History: click a frame to go back to it"></div>
+      <button class="download-btn" id="downloadBtn" title="Save the image (Ctrl+S). Hold, or right-click, for a Moving Image (on a desk, the Kinesis tab)."><span class="save-label" id="saveLabel" data-str="button.downloadBtn">Save image</span><span class="save-hint" id="saveHint" data-str="button.save_hint" hidden>hold for video</span></button>
+    </div>
+  </div>
+  <div class="drag-handle" id="dragHandle" title="Drag to resize the preview"><span class="drag-grip"></span></div>
+  <div class="forge-veil" id="forgeVeil" hidden>
+    <div class="forge-bar">
+      <span class="forge-title"><span class="forge-glyph" aria-hidden="true">🜉</span><span class="forge-name"> The Athanor</span> <small class="forge-sub">Surface texture node editor</small></span>
+      <button type="button" class="ghost forge-parts-btn" id="forgePartsBtn" aria-expanded="false" title="Show or hide the parts list, to add parts to the grid" aria-label="Parts">＋<span class="fp-word"> Parts</span></button>
+      <!-- THE BAR (Ruby): ＋ Parts · Open (every graph to begin from, as a drawer of tiles across the bar's free width) ·
+           undo and redo · the view · Apply and Keep together · Done, where the Athanor was opened · ⋯ last -->
+      <select id="forgeOpenSelect" class="forge-open-select" aria-label="Open a graph: a kept surface, a starter, a study or one of the app's textures"></select>
+      <button type="button" class="ghost forge-hist" id="forgeUndo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button>
+      <button type="button" class="ghost forge-hist" id="forgeRedo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled>↷</button>
+      <span class="forge-zoom">
+        <button type="button" class="ghost" id="forgeZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+        <button type="button" class="ghost" id="forgeFit" title="Fit every part in view (F)" aria-label="Fit every part in view">⌖</button>
+        <button type="button" class="ghost" id="forgeZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      </span>
+      <span class="forge-use">
+        <button type="button" class="ghost forge-page-btn" id="forgePageBtn"></button>
+        <button type="button" class="ghost" id="forgeKeepBtn" title="Save this graph by name to your shelf in this browser" data-str="kept.keep">Keep</button>
+      </span>
+      <button type="button" class="btn-major" id="forgeCloseBtn" data-sound="athanorClose">Done</button>
+      <button type="button" class="ghost forge-more-btn" id="forgeMoreBtn" aria-label="More: your shelf, copy, Tidy, Revert, Clear, the wiki" title="More: your shelf, copy and share, Tidy, Revert, Clear, the wiki">⋯</button>
+    </div>
+    <div class="forge-body">
+      <!-- (Ruby) the Athanor shows when it is busy, as the page does: a shimmer under the bar, and what it is making -->
+      <div class="work-bar forge-work-bar" aria-hidden="true"><i></i></div>
+      <div class="forge-palette" id="forgePalette"></div>
+      <div class="parent-drawflow forge-canvas" id="forgeCanvas"></div>
+      <!-- what it makes: bottom right, over the grid; as small as it can be around the preview -->
+      <aside class="forge-dock" id="forgeDock" aria-label="What it makes">
+        <p class="forge-working" id="forgeWorking" aria-live="polite"></p>
+        <canvas class="forge-preview" id="forgePreview" width="320" height="320" title="What the graph makes. Click or tap to enlarge or shrink."></canvas>
+        <div class="forge-dock-row">
+          <span class="forge-status" id="forgeStatus"></span>
+          <select class="forge-channel" id="forgeChannel" aria-label="Which channel the preview shows" title="Look at one thing the Surface is made of: Height (gray), Normal (the slopes as colors), Occlusion (shade in the hollows), Specular (the shine). View only: the page always shows the final picture.">
+            <option value="final" data-str="option.channel_final">Final</option>
+            <option value="height" data-str="option.channel_height">Height</option>
+            <option value="normal" data-str="option.channel_normal">Normal</option>
+            <option value="occlusion" data-str="option.channel_occlusion">Occlusion</option>
+            <option value="specular" data-str="option.channel_specular">Specular</option>
+          </select>
+          <label class="forge-check" title="Show a small preview of each part's result (they rest above 150 parts)"><input type="checkbox" id="forgeSteps"> Steps</label>
+          <button type="button" class="forge-seed-btn" id="forgeSeedBtn" title="New texture seed (shared with the page); every part that uses chance changes">⟳ Seed</button>
+          <button type="button" class="forge-help-btn" id="forgeHelpBtn" aria-expanded="false" aria-controls="forgeDoc" title="Show or hide the wiki: how the Athanor works, and a page for every part">?</button>
+        </div>
+      </aside>
+      <button type="button" class="forge-cut" id="forgeCut" hidden title="Cut this wire">✂ Cut</button>
+      <article class="forge-doc" id="forgeDoc" hidden aria-label="How the Athanor works"></article>
+    </div>
+    <div class="forge-menu" id="forgeMenu" role="menu" hidden></div>
+  </div>
+  <div class="sheet-veil" id="shortcutSheet" hidden>
+    <div class="sheet" role="dialog" aria-label="Keyboard shortcuts">
+      <div class="sheet-title">Keyboard Shortcuts</div>
+      <dl class="keys">
+        <dt><kbd>?</kbd></dt><dd>This sheet</dd>
+        <dt><kbd>Ctrl</kbd> <kbd>Z</kbd></dt><dd>Undo</dd>
+        <dt><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> · <kbd>Ctrl</kbd> <kbd>Y</kbd></dt><dd>Redo</dd>
+        <dt><kbd>Ctrl</kbd> <kbd>S</kbd></dt><dd>Save image</dd>
+        <dt><kbd>R</kbd></dt><dd>Reroll the texture seed</dd>
+        <dt><kbd>B</kbd></dt><dd>Summon a new backdrop</dd>
+        <dt><kbd>F</kbd></dt><dd>Summon a new typeface</dd>
+        <dt><kbd>Ctrl</kbd>-click a control's name</dt><dd>Roll only that control, the way the dice roll</dd>
+        <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>The previous / next preset</dd>
+        <dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Inscription · Rituals · Thoughtforms · Materia · Esoterica</dd>
+        <dt><kbd>H</kbd></dt><dd>Show or hide the history filmstrip</dd>
+        <dt><kbd>0</kbd></dt><dd>Reset the preview's size, zoom and position</dd>
+        <dt>Ctrl/⌘ + wheel · drag · double-click</dt><dd>On the preview: zoom toward the cursor · pan · fit</dd>
+        <dt><kbd>←</kbd><kbd>→</kbd> <kbd>PgUp</kbd><kbd>PgDn</kbd></dt><dd>Turn the light dial · move the light higher or lower (when the dial has focus)</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Close this sheet</dd>
+      </dl>
+      <p class="hint">Keys work unless you are typing in a field.</p>
+    </div>
+  </div>
+
+  <!-- THE MOVING IMAGE (Ruby: "a subtle video export panel that doesn't show up on the main user interface"): opened by a
+       long press or a right-click on Save image; the page as a short film (uiMoving.js) -->
+  <div class="sheet-veil" id="movingSheet" hidden>
+    <div class="sheet moving-sheet" id="movingBody" role="dialog" aria-labelledby="movingTitle">
+      <div class="sheet-title" id="movingTitle" data-str="moving.title">Moving Image</div>
+      <!-- THE PREVIEW BOX (the phone's sheet; docs/prior-art/film-studio.md, The phone): the page as the film's first frame
+           with the film's frame marked on it, then each frame as it is made, then the film itself, looping; held at the
+           sheet's top, always the same height, so nothing moves. On a desk the stage beside the Kinesis tab does this -->
+      <div class="moving-preview" id="movingPreview" aria-hidden="true"><canvas id="movingPreviewCanvas" width="2" height="2"></canvas><video id="movingPreviewVideo" muted loop playsinline hidden></video><i class="moving-progress" id="movingProgress"></i></div>
+      <!-- (the choices: on a phone these scroll between the preview and the foot, which hold still) -->
+      <div class="moving-cards">
+      <p class="hint" data-str="moving.hint">The page as a short film, drawn frame by frame: the poem when it is shown, and the credit line.</p>
+      <!-- THE CAMERA AND THE LIGHT (Ruby: "camera and sun controls right in the animation window"): the page's own light and
+           camera dials, moved here while the film's window is open (uiMoving.js, movingDials); From is the page's camera,
+           To the shot the film moves to, set on the same dial -->
+      <fieldset class="film-group" id="movingDialsGroup"><legend data-str="moving.g_dials">Camera and light</legend>
+        <div class="film-sub" id="movingCamRow"><span class="film-k" id="movingCamLabel" data-str="moving.cam">The camera</span>
+          <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingCamLabel"><label><input type="radio" name="movingCam" value="from" checked><span class="radio-btn"><b data-str="moving.cam_from">From</b><small data-str="moving.cam_from_c">where it starts</small></span></label><label><input type="radio" name="movingCam" value="to"><span class="radio-btn"><b data-str="moving.cam_to">To</b><small data-str="moving.cam_to_c">where it ends</small></span></label></div></div>
+        <div class="tool-row moving-dials" id="movingDials"></div>
+      </fieldset>
+      <!-- (FOUR GROUPS, picture first: what moves, how long, how big, what file; docs/prior-art/film-export.md §5. Rows
+           that do not apply to the chosen move stay where they are, dimmed, so nothing moves under the hand) -->
+      <fieldset class="film-group"><legend data-str="moving.g_move">Move</legend>
+        <div class="film-moves film-pick"><label><input type="radio" name="movingMove" value="camera" checked><span class="radio-btn"><b data-str="moving.camera">Camera round</b></span></label><label><input type="radio" name="movingMove" value="drone"><span class="radio-btn"><b data-str="moving.drone">Drone flight</b></span></label><label><input type="radio" name="movingMove" value="light"><span class="radio-btn"><b id="movingLightName" data-str="moving.light_round">Light round</b></span></label><label><input type="radio" name="movingMove" value="time"><span class="radio-btn"><b data-str="moving.time">Time passing</b></span></label><label><input type="radio" name="movingMove" value="look"><span class="radio-btn"><b data-str="moving.look">To another look</b></span></label></div>
+      <!-- (Ruby, 2026-10-26: a drone flight its own move, above the camera's own choices it takes over, and more than one
+           flight to choose: the rows it switches off dimmed below it) -->
+      <div class="film-sub" id="movingFlightRow"><span class="film-k" id="movingFlightRowLabel" data-str="moving.flight">Flight</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingFlightRowLabel"><label><input type="radio" name="movingFlight" value="reveal" checked><span class="radio-btn"><b data-str="moving.f_reveal">Reveal</b><small data-str="moving.f_reveal_c">out past a sight</small></span></label><label><input type="radio" name="movingFlight" value="orbit"><span class="radio-btn"><b data-str="moving.f_orbit">Orbit</b><small data-str="moving.f_orbit_c">round a sight</small></span></label><label><input type="radio" name="movingFlight" value="dronie"><span class="radio-btn"><b data-str="moving.f_dronie">Dronie</b><small data-str="moving.f_dronie_c">back and up</small></span></label><label><input type="radio" name="movingFlight" value="rise"><span class="radio-btn"><b data-str="moving.f_rise">Rise</b><small data-str="moving.f_rise_c">straight up</small></span></label></div></div>
+      <div class="film-sub" id="movingLookRow"><label class="film-k" for="movingLook" data-str="moving.other">The other look</label><div class="moving-look-pick"><select id="movingLook"></select><button class="ghost moving-set" id="movingSetNow" type="button" data-str="moving.set_now">Set it now…</button></div></div>
+      <div class="film-sub" id="movingTurnRow"><span class="film-k" id="movingTurnRowLabel" data-str="moving.turn">Turn</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingTurnRowLabel"><label><input type="radio" name="movingTurn" value="90"><span class="radio-btn"><b data-str="moving.turn90">Quarter</b></span></label><label><input type="radio" name="movingTurn" value="180"><span class="radio-btn"><b data-str="moving.turn180">Half</b></span></label><label><input type="radio" name="movingTurn" value="360" checked><span class="radio-btn"><b data-str="moving.turn360">Full round</b></span></label><label><input type="radio" name="movingTurn" value="shot"><span class="radio-btn"><b data-str="moving.shot">To a shot</b></span></label></div></div>
+      <div class="film-sub" id="movingShotRow"><span class="film-k" data-str="moving.the_shot">The shot</span><div class="moving-look-pick"><span class="moving-shot-is" id="movingShotIs" data-str="moving.shot_none">Not set yet</span><button class="ghost moving-set" id="movingSetShot" type="button" data-str="moving.set_shot">Set the shot…</button></div></div>
+      <div class="film-sub" id="movingAlsoRow"><span class="film-k" id="movingAlsoRowLabel" data-str="moving.also">Also</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingAlsoRowLabel"><label><input type="radio" name="movingAlso" value="hold" checked><span class="radio-btn"><b data-str="moving.a_hold">Nothing</b></span></label><label><input type="radio" name="movingAlso" value="in"><span class="radio-btn"><b data-str="moving.a_in">Push in</b></span></label><label><input type="radio" name="movingAlso" value="out"><span class="radio-btn"><b data-str="moving.a_out">Pull back</b></span></label><label><input type="radio" name="movingAlso" value="tilt"><span class="radio-btn"><b data-str="moving.a_tilt">Tilt</b></span></label><label><input type="radio" name="movingAlso" value="spiral"><span class="radio-btn"><b data-str="moving.a_spiral">Spiral out</b></span></label></div></div>
+      <div class="film-sub" id="movingMarkRow"><label class="film-k" for="movingMarkCtl" data-str="moving.marks">Also moving</label>
+        <div class="moving-marks"><select id="movingMarkCtl"></select><select id="movingMarkHow" aria-label="How it moves"><option value="still" data-str="moving.m_still">Still</option><option value="sway" data-str="moving.m_sway">Sways</option><option value="sweep" data-str="moving.m_sweep">Sweeps</option><option value="drift" data-str="moving.m_drift">Drifts</option></select><select id="movingMarkAmt" aria-label="How far"><option value="0.1" data-str="moving.m_little">A little</option><option value="0.25" data-str="moving.m_some" selected>Some</option><option value="0.5" data-str="moving.m_much">Much</option></select><select id="movingMarkTimes" aria-label="How many times"><option value="1" data-str="moving.m_once">Once</option><option value="2" data-str="moving.m_twice">Twice</option><option value="3" data-str="moving.m_3">3 times</option><option value="4" data-str="moving.m_4">4 times</option></select></div>
+        <span class="moving-marks-sum" id="movingMarksSum"></span></div>
+      <div class="film-sub" id="movingSpanRow"><label class="film-k" id="movingSpanRowLabel" for="movingSpanSlider" data-str="moving.span">Time passes</label>
+        <!-- (Ruby: "more granular time passing options (arbitrary? slider?)": from real time through five minutes to two days,
+             spread evenly by how long it feels, an hour a little left of the middle; the ticks are the old choices) -->
+        <div class="film-slide"><input type="range" id="movingSpanSlider" min="0" max="100" step="1" value="40"><output class="film-read" id="movingSpanRead" for="movingSpanSlider">1 hour</output>
+          <div class="film-ticks" aria-hidden="true"><span style="left:0%" data-str="moving.t_real">real</span><span style="left:40%" data-str="moving.t_hour">1 h</span><span style="left:67.6%" data-str="moving.t_hours6">6 h</span><span style="left:89.2%" data-str="moving.t_day">1 d</span><span style="left:100%" data-str="moving.t_days2">2 d</span></div></div></div>
+      <div class="film-sub" id="movingBeginRow"><span class="film-k" id="movingBeginRowLabel" data-str="moving.begin">Begins at</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingBeginRowLabel"><label><input type="radio" name="movingBegin" value="lit" checked><span class="radio-btn"><b data-str="moving.b_lit">As lit</b></span></label><label><input type="radio" name="movingBegin" value="dawn"><span class="radio-btn"><b data-str="moving.b_dawn">Dawn</b></span></label><label><input type="radio" name="movingBegin" value="noon"><span class="radio-btn"><b data-str="moving.b_noon">Midday</b></span></label><label><input type="radio" name="movingBegin" value="dusk"><span class="radio-btn"><b data-str="moving.b_dusk">Dusk</b></span></label><label><input type="radio" name="movingBegin" value="night"><span class="radio-btn"><b data-str="moving.b_night">Night</b></span></label></div></div>
+      <div class="film-sub" id="movingEaseRow"><span class="film-k" id="movingEaseRowLabel" data-str="moving.ease">Easing</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingEaseRowLabel"><label><input type="radio" name="movingEase" value="even" checked><span class="radio-btn"><b data-str="moving.even">Even</b></span></label><label><input type="radio" name="movingEase" value="in"><span class="radio-btn"><b data-str="moving.ease_in">Ease in</b></span></label><label><input type="radio" name="movingEase" value="out"><span class="radio-btn"><b data-str="moving.ease_out">Ease out</b></span></label><label><input type="radio" name="movingEase" value="ease"><span class="radio-btn"><b data-str="moving.eased">In and out</b></span></label></div></div>
+      <div class="film-sub" id="movingRestRow"><span class="film-k" id="movingRestRowLabel" data-str="moving.rest">Rest</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingRestRowLabel"><label><input type="radio" name="movingRest" value="0" checked><span class="radio-btn"><b data-str="moving.r0">None</b></span></label><label><input type="radio" name="movingRest" value="0.5"><span class="radio-btn"><b data-str="moving.r05">½ s</b></span></label><label><input type="radio" name="movingRest" value="1"><span class="radio-btn"><b data-str="moving.r1">1 s</b></span></label></div></div>
+      <div class="film-sub" id="movingPlayRow"><span class="film-k" id="movingPlayRowLabel" data-str="moving.play">Playback</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingPlayRowLabel"><label><input type="radio" name="movingPlay" value="once" checked><span class="radio-btn"><b data-str="moving.once">Once through</b></span></label><label><input type="radio" name="movingPlay" value="back"><span class="radio-btn"><b data-str="moving.back">There and back</b></span></label></div></div>
+      </fieldset>
+      <fieldset class="film-group"><legend data-str="moving.g_length">Length</legend>
+      <div class="film-sub"><label class="film-k" for="movingLength" data-str="moving.length">Length</label>
+        <div class="film-slide"><input type="range" id="movingLength" min="2" max="180" step="1" value="12"><output class="film-read" id="movingLengthRead" for="movingLength">12 s</output>
+          <div class="film-ticks" aria-hidden="true"><span style="left:5.6%">12</span><span style="left:15.7%">30</span><span style="left:32.6%">60</span><span style="left:49.4%">90</span><span style="left:66.3%">120</span><span style="left:100%">180</span></div></div></div>
+      <div class="film-sub" id="movingFpsRow"><span class="film-k" id="movingFpsRowLabel" data-str="moving.fps">Frame rate</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingFpsRowLabel"><label><input type="radio" name="movingFps" value="24"><span class="radio-btn"><b data-str="moving.fps24">24 fps</b><small data-str="moving.c24">film</small></span></label><label><input type="radio" name="movingFps" value="30" checked><span class="radio-btn"><b data-str="moving.fps30">30 fps</b><small data-str="moving.c30">web</small></span></label><label><input type="radio" name="movingFps" value="48"><span class="radio-btn"><b data-str="moving.fps48">48 fps</b><small data-str="moving.c48">high rate</small></span></label><label><input type="radio" name="movingFps" value="60"><span class="radio-btn"><b data-str="moving.fps60">60 fps</b><small data-str="moving.c60">smoothest</small></span></label></div></div>
+      </fieldset>
+      <fieldset class="film-group"><legend data-str="moving.g_size">Size</legend>
+      <div class="film-sub" id="movingAspectRow"><span class="film-k" id="movingAspectLabel" data-str="moving.aspect">Aspect</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingAspectLabel"><label><input type="radio" name="movingAspect" value="page" checked><span class="radio-btn"><b data-str="moving.page">The page</b><small><span id="movingPagePx">&nbsp;</span></small></span></label><label><input type="radio" name="movingAspect" value="9:16"><span class="radio-btn"><b>9:16</b></span></label><label><input type="radio" name="movingAspect" value="4:5"><span class="radio-btn"><b>4:5</b></span></label><label><input type="radio" name="movingAspect" value="1:1"><span class="radio-btn"><b>1:1</b></span></label><label><input type="radio" name="movingAspect" value="16:9"><span class="radio-btn"><b>16:9</b></span></label></div></div>
+      <div class="film-sub" id="movingResRow"><span class="film-k" id="movingResLabel" data-str="moving.res">Resolution</span>
+        <div class="film-seg film-pick" role="radiogroup" aria-labelledby="movingResLabel"><label><input type="radio" name="movingRes" value="720"><span class="radio-btn"><b>720p</b></span></label><label><input type="radio" name="movingRes" value="1080" checked><span class="radio-btn"><b>1080p</b></span></label><label><input type="radio" name="movingRes" value="1440"><span class="radio-btn"><b>1440p</b></span></label><label><input type="radio" name="movingRes" value="2160"><span class="radio-btn"><b>2160p</b></span></label><label><input type="radio" name="movingRes" value="custom"><span class="radio-btn"><b data-str="moving.custom">Custom</b></span></label></div></div>
+      <!-- (a custom size, its own width and height, overriding the aspect) -->
+      <div class="film-sub" id="movingCustomRow"><span class="film-k" data-str="moving.custom_size">Width × height</span>
+        <div class="film-custom"><input type="number" id="movingCustomW" min="64" max="7680" step="2" value="1080" aria-label="Width in pixels" inputmode="numeric"><span>×</span><input type="number" id="movingCustomH" min="64" max="7680" step="2" value="1350" aria-label="Height in pixels" inputmode="numeric"><span>px</span></div></div>
+      </fieldset>
+      <fieldset class="film-group"><legend data-str="moving.g_output">Output</legend>
+        <div class="film-seg film-pick"><label><input type="radio" name="movingFormat" value="mp4" checked><span class="radio-btn"><b data-str="moving.mp4">MP4</b><small data-str="moving.mp4_c">H.264</small></span></label><label><input type="radio" name="movingFormat" value="webm"><span class="radio-btn"><b data-str="moving.webm">WebM</b><small data-str="moving.webm_c">VP9</small></span></label><label><input type="radio" name="movingFormat" value="png"><span class="radio-btn"><b data-str="moving.png">PNG frames</b><small data-str="moving.png_c">zip</small></span></label></div>
+      </fieldset>
+      </div>
+      <!-- (its foot, held at the bottom: what the film will be, how it goes, and Make the film) -->
+      <div class="moving-foot">
+      <p class="hint film-summary" id="movingSummary" aria-live="polite"></p>
+      <p class="hint moving-note" id="movingNote" aria-live="polite"></p>
+      <div class="btn-row">
+        <button class="btn-major" id="movingMake" type="button" data-str="moving.make">Make the film</button>
+        <button class="ghost" id="movingClose" type="button" data-str="moving.close">Close</button>
+      </div>
+      </div>
+    </div>
+  </div>
+  <!-- (the Moving Image's Set it now: the sheet tucked away while the film's other look is set on the page itself) -->
+  <div class="moving-tuck" id="movingTuck" role="region" aria-labelledby="movingTuckText" hidden>
+    <span id="movingTuckText" data-str="moving.tuck">Set the look the film moves to, then Done. The page goes back as it was.</span>
+    <div class="btn-row"><button class="btn-major" id="movingTuckDone" type="button" data-str="moving.tuck_done">Done</button><button class="ghost" id="movingTuckCancel" type="button" data-str="moving.tuck_cancel">Cancel</button></div>
+  </div>
+
+  <nav class="tabbar" id="tabBar">
+    <!-- writing on a phone: the PML guide as a sheet (the guide's card is put away while writing — the usability review) -->
+    <button class="pml-tab" id="pmlTabBtn" type="button" aria-expanded="false" aria-controls="formattingGuidePanel" title="Show or hide the PML guide while you write" data-str="tab.pml">PML</button>
+    <button class="tab-btn active" data-tab="write" type="button" title="Write the poem in PML" data-str="tab.inscription"><span class="tab-ico"><svg viewBox="1.50 1.69 20.96 20.96" fill="none" stroke="currentColor" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 4.2A2.5 2.5 0 0 1 9.1 6.7V9.1h5.9V6.6A2.5 2.5 0 1 1 17.5 9.1H15v5.9h2.4A2.5 2.5 0 1 1 15 17.4V15H9.1v2.4A2.5 2.5 0 1 1 6.6 15H9V9.1H6.6A2.5 2.5 0 0 1 6.6 4.2Z" stroke="currentColor" opacity="1.0"/><path d="M6.14 4.42A2.5 2.5 0 0 1 9.26 6.83V9.43h6.17V6.57A2.5 2.5 0 1 1 17.95 9.61H14.90v6.42h2.32A2.5 2.5 0 1 1 15.51 18.00V14.65H8.85v2.32A2.5 2.5 0 1 1 6.70 14.96H8.98V8.88H6.69A2.5 2.5 0 0 1 6.87 4.77Z" stroke="currentColor" opacity="0.72"/><path d="M6.75 4.61A2.5 2.5 0 0 1 9.23 6.79V9.26h5.95V7.22A2.5 2.5 0 1 1 17.88 8.87H14.72v5.41h3.10A2.5 2.5 0 1 1 15.11 18.02V14.94H8.94v2.89A2.5 2.5 0 1 1 6.27 15.57H9.42V9.64H6.32A2.5 2.5 0 0 1 6.50 3.78Z" stroke="currentColor" opacity="0.56"/><path d="M6.72 3.44A2.5 2.5 0 0 1 8.61 6.65V9.37h6.67V6.22A2.5 2.5 0 1 1 17.40 9.11H15.71v5.63h2.48A2.5 2.5 0 1 1 14.78 17.77V14.93H8.42v2.92A2.5 2.5 0 1 1 7.11 14.64H8.15V9.90H7.13A2.5 2.5 0 0 1 6.84 3.44Z" stroke="currentColor" opacity="0.4"/></svg></span>Inscription</button>
+    <button class="tab-btn" data-tab="style" type="button" title="Page shape, alignment and presets" data-str="tab.rituals"><span class="tab-ico"><svg viewBox="-0.08 -0.34 23.89 23.89" fill="none" stroke="currentColor" stroke-width="1.59" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.9 6.7 4.7 20.5 14.7H3.5L17.3 4.7Z" stroke="currentColor" opacity="1.0"/><circle cx="12.00" cy="11.60" r="9.60" stroke="currentColor" opacity="1.0"/><path d="M12.24 20.77 7.06 5.05 20.77 14.65H3.44L16.99 4.30Z" stroke="currentColor" opacity="0.72"/><circle cx="11.91" cy="11.49" r="9.84" stroke="currentColor" opacity="0.72"/><path d="M12.20 20.76 6.16 4.66 20.38 14.46H2.96L18.02 5.14Z" stroke="currentColor" opacity="0.56"/><circle cx="11.42" cy="12.12" r="9.44" stroke="currentColor" opacity="0.56"/><path d="M11.37 20.09 6.56 5.21 21.22 14.61H3.83L17.29 4.23Z" stroke="currentColor" opacity="0.4"/><circle cx="11.32" cy="12.11" r="9.20" stroke="currentColor" opacity="0.4"/></svg></span>Rituals</button>
+    <button class="tab-btn" data-tab="type" type="button" title="Typeface, text colors and text effects" data-str="tab.thoughtforms"><span class="tab-ico"><svg viewBox="0.20 1.61 23.41 23.41" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 4.6H19.6L12 15.9Z" stroke="currentColor" opacity="1.0"/><path d="M12 7.4V12.4" stroke="currentColor" opacity="1.0"/><path d="M2.4 16.1H21.6" stroke="currentColor" opacity="1.0"/><circle cx="12.00" cy="20.00" r="2.25" stroke="currentColor" opacity="1.0"/><path d="M4.95 4.86H20.16L11.94 15.95Z" stroke="currentColor" opacity="0.72"/><path d="M12.28 7.85V12.79" stroke="currentColor" opacity="0.72"/><path d="M2.15 15.87H21.17" stroke="currentColor" opacity="0.72"/><circle cx="11.55" cy="20.49" r="2.12" stroke="currentColor" opacity="0.72"/><path d="M4.87 4.12H19.09L12.13 15.68Z" stroke="currentColor" opacity="0.56"/><path d="M11.88 6.89V13.02" stroke="currentColor" opacity="0.56"/><path d="M3.12 16.42H21.66" stroke="currentColor" opacity="0.56"/><circle cx="11.64" cy="20.51" r="2.16" stroke="currentColor" opacity="0.56"/><path d="M4.53 3.96H19.77L12.09 15.83Z" stroke="currentColor" opacity="0.4"/><path d="M11.97 7.54V12.95" stroke="currentColor" opacity="0.4"/><path d="M2.65 15.60H21.60" stroke="currentColor" opacity="0.4"/><circle cx="11.85" cy="19.79" r="2.49" stroke="currentColor" opacity="0.4"/></svg></span>Thoughtforms</button>
+    <button class="tab-btn" data-tab="page" type="button" title="Backdrop, surfaces, border, inset box and vignette" data-str="tab.materia"><span class="tab-ico"><svg viewBox="0.18 0.61 23.40 23.40" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 21.3 12 12 21.3 2.7 12Z" stroke="currentColor" opacity="1.0"/><path d="M12 7.9 16.1 12 12 16.1 7.9 12Z" fill="currentColor" stroke="none"/><path d="M11.87 3.13 20.73 11.72 12.10 21.61 2.14 11.88Z" stroke="currentColor" opacity="0.72"/><path d="M12.23 2.89 21.63 12.62 11.34 21.92 2.13 12.46Z" stroke="currentColor" opacity="0.56"/><path d="M12.24 2.89 20.75 12.09 12.13 21.01 2.85 11.62Z" stroke="currentColor" opacity="0.4"/></svg></span>Materia</button>
+    <button class="tab-btn" data-tab="film" type="button" title="Make a short film of the page, each frame shown on the stage as it is drawn" data-str="tab.kinesis"><span class="tab-ico"><svg viewBox="0.18 0.30 23.40 23.40" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 2.6A4.1 4.1 0 0 0 16.1 2.6" stroke="currentColor" opacity="1.0"/><circle cx="12.00" cy="10.30" r="3.70" stroke="currentColor" opacity="1.0"/><path d="M12 14V21.6" stroke="currentColor" opacity="1.0"/><path d="M8.7 18.1H15.3" stroke="currentColor" opacity="1.0"/><path d="M7.54 3.05A4.1 4.1 0 0 0 16.61 2.15" stroke="currentColor" opacity="0.72"/><circle cx="12.17" cy="10.66" r="3.39" stroke="currentColor" opacity="0.72"/><path d="M11.59 13.62V21.81" stroke="currentColor" opacity="0.72"/><path d="M9.11 17.74H14.82" stroke="currentColor" opacity="0.72"/><path d="M8.36 2.96A4.1 4.1 0 0 0 15.72 2.14" stroke="currentColor" opacity="0.56"/><circle cx="11.84" cy="10.48" r="3.53" stroke="currentColor" opacity="0.56"/><path d="M11.79 13.83V22.18" stroke="currentColor" opacity="0.56"/><path d="M8.67 17.83H14.83" stroke="currentColor" opacity="0.56"/><path d="M7.61 2.52A4.1 4.1 0 0 0 15.33 2.39" stroke="currentColor" opacity="0.4"/><circle cx="11.79" cy="10.22" r="3.47" stroke="currentColor" opacity="0.4"/><path d="M11.89 13.98V20.91" stroke="currentColor" opacity="0.4"/><path d="M8.06 18.38H15.46" stroke="currentColor" opacity="0.4"/></svg></span>Kinesis</button>
+    <button class="tab-btn" data-tab="more" type="button" title="Theme, saved spells and poems, and the Workbench" id="moreTabBtn"><span class="tab-swap"><span class="tab-face eso"><span class="tab-ico"><svg viewBox="0.33 0.36 23.42 23.42" fill="none" stroke="currentColor" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.9 19.9 7.5v9L12 21.1 4.1 16.5v-9Z" stroke="currentColor" opacity="1.0"/><path d="M12 2.9v2.2M12 18.9v2.2" stroke="currentColor" opacity="1.0"/><circle cx="12.00" cy="12.00" r="3.30" stroke="currentColor" opacity="1.0"/><path d="M12.17 2.59 20.06 6.96v9.12L11.70 20.94 4.63 16.21v-9.04Z" stroke="currentColor" opacity="0.72"/><path d="M12.51 3.45v2.74M12.45 18.33v2.40" stroke="currentColor" opacity="0.72"/><circle cx="12.46" cy="11.77" r="3.45" stroke="currentColor" opacity="0.72"/><path d="M12.26 2.37 19.31 7.68v8.37L12.40 20.85 4.02 15.96v-9.51Z" stroke="currentColor" opacity="0.56"/><path d="M11.78 2.31v2.01M12.51 19.38v2.05" stroke="currentColor" opacity="0.56"/><circle cx="11.36" cy="11.26" r="3.28" stroke="currentColor" opacity="0.56"/><path d="M11.90 2.84 19.88 7.59v8.23L11.90 21.83 4.36 15.71v-9.83Z" stroke="currentColor" opacity="0.4"/><path d="M11.59 3.36v1.50M12.09 18.88v1.81" stroke="currentColor" opacity="0.4"/><circle cx="12.43" cy="11.81" r="3.27" stroke="currentColor" opacity="0.4"/></svg></span><span data-str="tab.esoterica">Esoterica</span></span><span class="tab-face ret" aria-hidden="true"><span class="tab-ico"><svg viewBox="1.62 1.02 21.36 21.36" fill="none" stroke="currentColor" stroke-width="1.42" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><circle cx="12.3" cy="11.7" r="8.9" opacity=".5"/><circle cx="11.7" cy="12.3" r="7.9" opacity=".32"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/><circle cx="12.2" cy="11.8" r="2.5" opacity=".45"/></svg></span><span class="ret-desk" data-str="tab.close">Close</span><span class="ret-phone" data-str="tab.done_writing">Done Writing</span></span></span></button>
+  </nav>
+
+</div>
+
+<script type="module" src="appEvents.js"></script>
+
+
+<div class="modal-veil" id="modalVeil" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <p class="modal-title" id="modalTitle"></p>
+    <p class="modal-body" id="modalBody"></p>
+    <textarea class="modal-input" id="modalInput" rows="1" hidden></textarea>
+    <!-- a range by two handles (the Athanor's wire ranges, ROADMAP D3): the value at the low end and at the high end -->
+    <div class="modal-range" id="modalRange" hidden>
+      <div class="mr-row"><label for="modalRangeA" id="modalRangeALabel"></label><input type="range" id="modalRangeA"><output id="modalRangeAVal"></output></div>
+      <div class="mr-row"><label for="modalRangeB" id="modalRangeBLabel"></label><input type="range" id="modalRangeB"><output id="modalRangeBVal"></output></div>
+      <p class="mr-note" id="modalRangeNote"></p>
+    </div>
+    <div class="btn-row">
+      <button class="btn-major" id="modalConfirm" type="button" data-str="button.modalConfirm">OK</button>
+      <button class="ghost" id="modalCancel" type="button" data-str="button.modalCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="angleTicks"><option value="0"></option><option value="45"></option><option value="90"></option><option value="135"></option><option value="180"></option><option value="225"></option><option value="270"></option><option value="315"></option><option value="360"></option></datalist>
+</body>
+</html>

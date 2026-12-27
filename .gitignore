@@ -3,3 +3,4 @@ release/
 package-lock.json
 compare/
 __pycache__/
+app/dist/
